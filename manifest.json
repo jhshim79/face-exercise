@@ -1,0 +1,27 @@
+{
+  "name": "얼굴 마사지 · 근육 운동",
+  "short_name": "얼굴 마사지",
+  "description": "얼굴 마사지·근육 운동 24가지. 40초 타이머, 음성 안내, 완료 체크(이 기기에 저장).",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F7F5F2",
+  "theme_color": "#F7F5F2",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
