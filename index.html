@@ -4,16 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>얼굴PT</title>
-<meta name="description" content="얼굴PT — 얼굴 마사지·근육 운동 50가지 도감. 동작마다 30~80초 타이머와 나레이션 음성이 있고, 완료 체크는 이 기기에 저장됩니다.">
-<meta name="theme-color" content="#F7F5F2" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="얼굴PT">
-<link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <style>
   :root {
     --ground: #F7F5F2;
@@ -500,27 +490,59 @@
     opacity: .75;
     margin-top: 2px;
   }
+  /* 첫 번째 그림 위 마사지 경로 화살표 (viewBox 0 0 512 512) */
+  .pic { position: relative; }
+  .arrow-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    pointer-events: none;
+  }
+  .arrow-svg path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .ah-hl { fill: #FF7A59; opacity: .22; stroke: none; }
+  .ah-halo path { stroke: #FFFFFF; opacity: .72; stroke-width: 21; }
+  .ah-main path { stroke: #E23A24; stroke-width: 12; }
+  .ah-dot circle { stroke: #E23A24; stroke-width: 8; fill: rgba(255, 255, 255, .55); }
+  .arrow-legend {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #C2331F;
+  }
+  .arrow-legend svg { width: 26px; height: 14px; flex: 0 0 auto; }
+  .arrow-legend path { fill: none; stroke: #E23A24; stroke-width: 2.4; stroke-linecap: round; }
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <marker id="ahm" viewBox="0 0 12 12" refX="9.6" refY="6" markerWidth="2.7" markerHeight="2.7" orient="auto-start-reverse" markerUnits="strokeWidth">
+    <path d="M1,1.5 L11,6 L1,10.5 Z" fill="#E23A24" stroke="#FFFFFF" stroke-width="1.2" stroke-linejoin="round"/>
+  </marker>
+</defs></svg>
 <div class="wrap">
   <section class="header-card">
     <h1>얼굴PT</h1>
-    <p class="sub">인스타 릴스 5편과 유튜브 영상 4편에서 겹치는 동작을 합쳐 24가지, 마리오네트 주름·입꼬리 운동 영상 7편에서 15가지, 피부리셋 쇼츠 7편에서 겹치는 동작을 덜어낸 11가지를 더해 모두 50가지예요. 손이 닿는 곳부터 천천히 따라 해 보세요.</p>
+    <p class="sub">인스타 릴스·유튜브·쇼츠에서 모은 50가지를 같은 부위·같은 동작끼리 다시 묶어 24가지로 추렸어요. 각 동작 첫 번째 그림에 마사지 부위와 방향을 화살표로 표시했으니, 화살표를 따라 천천히 해 보세요.</p>
+    <div class="arrow-legend"><svg viewBox="0 0 26 14" aria-hidden="true"><path d="M2 7 H20 M14 2 L21 7 L14 12"/></svg>첫 번째 그림의 빨간 화살표 = 마사지 부위·방향</div>
     <div class="progress-row">
-      <div><span class="big-num" id="doneCount">0</span><span class="big-unit" id="totalUnit">/ 50 완료</span></div>
+      <div><span class="big-num" id="doneCount">0</span><span class="big-unit" id="totalUnit">/ 24 완료</span></div>
       <button type="button" class="reset-btn" id="resetBtn">체크 초기화</button>
     </div>
     <div class="bar-track"><div class="bar-fill" id="barFill"></div></div>
   </section>
 
   <div class="filters" role="tablist" aria-label="운동 분류">
-    <button type="button" class="chip active" data-cat="all">전체 50</button>
-    <button type="button" class="chip" data-cat="eye">이마·눈가 7</button>
-    <button type="button" class="chip" data-cat="face">볼·입가·턱선 18</button>
-    <button type="button" class="chip" data-cat="mouth">입꼬리 운동 15</button>
-    <button type="button" class="chip" data-cat="lymph">두피·귀·목 림프 7</button>
-    <button type="button" class="chip" data-cat="neck">손 안 대고 윤곽 3</button>
+    <button type="button" class="chip active" data-cat="all">전체 24</button>
+    <button type="button" class="chip" data-cat="eye">이마·눈가 3</button>
+    <button type="button" class="chip" data-cat="face">볼·팔자·턱 9</button>
+    <button type="button" class="chip" data-cat="lymph">두피·림프 4</button>
+    <button type="button" class="chip" data-cat="neck">목 스트레칭 2</button>
+    <button type="button" class="chip" data-cat="mouth">입가·입꼬리 6</button>
   </div>
 
   <div class="voice-controls">
@@ -532,7 +554,7 @@
   <div class="timer-bar" id="timerBar" aria-live="polite">
     <div style="min-width:0">
       <div class="timer-title" id="timerTitle">타이머</div>
-      <div class="guide-hint">①→② 두 그림이 1.5초마다 번갈아 강조돼요</div>
+      <div class="guide-hint">①→② 그림이 1.5초마다 번갈아 강조돼요 · ①번 화살표를 따라 하세요</div>
       <div class="timer-sec" id="timerSec">00:40</div>
     </div>
     <div class="timer-actions">
@@ -546,12 +568,12 @@
   <section class="note-card">
     <span class="badge-warn">꼭 읽어 주세요</span>
     <h2 class="note-title">표현과 강도에 대하여</h2>
-    <p class="note-text">원본 영상에 나오는 “치매 예방”, “림프 노폐물 배출”, “리프팅·노화 방지” 같은 표현은 영상 속 소개일 뿐 의학적으로 입증된 치료 효과가 아닙니다. 이 앱은 마사지·스트레칭으로 굳은 근육의 긴장을 풀고, 부기 관리와 순환에 도움을 주며, 표정을 부드럽게 만드는 데 초점을 맞췄습니다. 세게 문지르지 말고 피부가 살짝 움직일 정도로 부드럽게 하세요. 통증·어지럼·피부 이상이 있으면 바로 멈추고 전문의와 상담하세요. 얼굴에 상처·염증·시술 직후라면 해당 부위는 건너뛰세요. 특히 꼬집기·교근 풀기·혀 운동(40~50번)은 맨얼굴 마찰 자극 주의 — 호호바오일·크림을 얇게 바른 뒤 하세요.</p>
+    <p class="note-text">원본 영상에 나오는 “치매 예방”, “림프 노폐물 배출”, “리프팅·노화 방지” 같은 표현은 영상 속 소개일 뿐 의학적으로 입증된 치료 효과가 아닙니다. 이 앱은 마사지·스트레칭으로 굳은 근육의 긴장을 풀고, 부기 관리와 순환에 도움을 주며, 표정을 부드럽게 만드는 데 초점을 맞췄습니다. 세게 문지르지 말고 피부가 살짝 움직일 정도로 부드럽게 하세요. 통증·어지럼·피부 이상이 있으면 바로 멈추고 전문의와 상담하세요. 얼굴에 상처·염증·시술 직후라면 해당 부위는 건너뛰세요. 특히 꼬집기·교근 풀기·혀 운동은 맨얼굴 마찰 자극 주의 — 호호바오일·크림을 얇게 바른 뒤 하세요.</p>
   </section>
 
   <section class="note-card">
     <h2 class="note-title">참고한 원본 9곳</h2>
-    <p class="note-text">인스타그램 릴스 5편(동작 17개)과 유튜브 영상 4편(동작 24개), 모두 41개 동작을 확인해 겹치는 17개를 하나로 합쳐 24개로 정리했습니다.</p>
+    <p class="note-text">인스타그램 릴스 5편(동작 17개)과 유튜브 영상 4편(동작 24개), 모두 41개 동작을 확인해 겹치는 17개를 하나로 합쳤어요. 아래 원본들의 동작을 부위별로 다시 묶어 이 앱의 24가지에 담았습니다.</p>
     <ul class="src-list">
       <li><a href="https://www.instagram.com/reel/DhZfpyovAoR/" target="_blank" rel="noopener">① 인스타 @l.skin_beauty · 틈날 때마다 풀어주면 좋은 네 군데<br><span>릴스 · 4개 동작 (인중·입 주변 / 코 옆 / 저작근 / 눈 앞머리)</span></a></li>
       <li><a href="https://www.instagram.com/reel/De9Jg5KytSL/" target="_blank" rel="noopener">② 인스타 @yunha_aesthetic · 얼굴에 손대지 않고 하는 3가지 동작<br><span>릴스 · 3개 동작 (목 밑 누르고 고개 뒤로 / 좌우로 / 어깨로 기울이기)</span></a></li>
@@ -567,7 +589,7 @@
 
   <section class="note-card">
     <h2 class="note-title">입꼬리 운동 참고 영상 7편</h2>
-    <p class="note-text">마리오네트 주름과 입꼬리 운동을 다룬 유튜브 영상 7편의 동작을 모두 옮겨 15가지로 정리했어요(25~39번). 영상마다 유지 시간과 세트 수가 달라서 그대로 적었고, 영상에 시간 안내가 없는 동작은 15~40초로 잡았어요. 각 동작 카드의 출처 링크로 원본을 열 수 있습니다.</p>
+    <p class="note-text">마리오네트 주름과 입꼬리 운동을 다룬 유튜브 영상 7편의 동작을 모두 옮겨 15가지로 정리했어요. 영상마다 유지 시간과 세트 수가 달라서 그대로 적었고, 영상에 시간 안내가 없는 동작은 15~40초로 잡았어요. 각 동작 카드의 출처 링크로 원본을 열 수 있습니다.</p>
     <ul class="src-list">
       <li><a href="https://www.youtube.com/watch?v=ISJWN3HD7Co&t=142s" target="_blank" rel="noopener">① 피알남 김홍석 피부과 전문의 · 마리오네트 주름 관리법 (15:37)<br><span>2:22 입꼬리 올림근(소근) · 3:26 큰·작은광대근 · 6:14 턱끝근 이완 — 설명 타임스탬프와 자막 확인</span></a></li>
       <li><a href="https://www.youtube.com/shorts/eQKS3JTRYTY" target="_blank" rel="noopener">② 라인만드는 의사 DR.권병소 · 입꼬리 올리기 10초 스트레칭 (0:50)<br><span>10초 유지 × 3회 · 입가 주름이 걱정되면 손가락을 떼지 말고 유지 — 설명과 자막 확인</span></a></li>
@@ -582,15 +604,15 @@
 
   <section class="note-card">
     <h2 class="note-title">피부리셋 쇼츠 참고 영상 7편</h2>
-    <p class="note-text">유튜브 ‘피부리셋’ 쇼츠 7편의 동작 18개를 확인해, 기존 39동작과 겹치는 6개를 빼고 영상끼리 겹치는 측두근 너클(3·7편)을 하나로 합쳐 11가지를 더했어요(40~50번). 꼬집기·교근 풀기·혀 운동은 맨얼굴 마찰 자극 주의 — 호호바오일·크림(로즈힙오일 등)을 발라 미끄럼을 줄인 뒤 하세요.</p>
+    <p class="note-text">유튜브 ‘피부리셋’ 쇼츠 7편의 동작 18개를 확인해, 기존 39동작과 겹치는 6개를 빼고 영상끼리 겹치는 측두근 너클(3·7편)을 하나로 합쳐 11가지를 더했어요. 꼬집기·교근 풀기·혀 운동은 맨얼굴 마찰 자극 주의 — 호호바오일·크림(로즈힙오일 등)을 발라 미끄럼을 줄인 뒤 하세요.</p>
     <ul class="src-list">
-      <li><a href="https://www.youtube.com/shorts/FBuPZOVPn9U" target="_blank" rel="noopener">① 피부리셋 · 35살 이상 얼굴처짐 팔자주름·마리오네트 예방 마사지 (1:19)<br><span>갈고리 손가락 교근 풀기 채택(40번) · 코 옆 큰 원·입꼬리내림근 풀기는 기존 6·25번과 겹침</span></a></li>
-      <li><a href="https://www.youtube.com/shorts/6LKy2AcMTFA" target="_blank" rel="noopener">② 피부리셋 · 팔자주름 뿌리 찾았다 (0:43)<br><span>비근 뿌리~콧방울 작은 원(6번과 겹침) · 귀 뒤→목 쓸어내리기(19·20번과 겹침) — 오일·크림 먼저 바르라는 당부 확인</span></a></li>
-      <li><a href="https://www.youtube.com/shorts/KFZ7Ff3vvbU" target="_blank" rel="noopener">③ 피부리셋 · 7일 예뻐지는 얼굴PT 교근·측두근 (1:42)<br><span>교근 너클 위아래 10회씩 아래로 2세트(41번) · 측두근 너클 위아래(42번, 7편과 통합) — 입 벌리고, 호호바오일·크림 권장</span></a></li>
-      <li><a href="https://www.youtube.com/shorts/gKgclRurAAk" target="_blank" rel="noopener">④ 피부리셋 · 3곳만 꼬집으면 동안피부 (0:34)<br><span>흉쇄유돌근 꼬집기(43번) · 눈썹 꼬집기(44번) · 입꼬리 옆 지창혈 꼬집기(45번) — 맨얼굴 마찰 자극 주의</span></a></li>
-      <li><a href="https://www.youtube.com/shorts/9X5V62t2zo4" target="_blank" rel="noopener">⑤ 피부리셋 · 손도 안 대고 팔자주름 없애는 운동 (0:45)<br><span>혀로 원 그리기(46번) · 혀 다리미질(47번) · 팔자·볼 톡톡 두드리기(48번)</span></a></li>
-      <li><a href="https://www.youtube.com/shorts/IGjDXsNQcNc" target="_blank" rel="noopener">⑥ 피부리셋 · 목주름·이중턱·팔자주름 목·턱 스트레칭 (1:09)<br><span>정수리→귀 위·턱선→귀 앞 톡톡(49번) · 가슴 누르고 고개 젖히기(22번과 겹침) · 고개 좌우 돌리기(23번과 겹침)</span></a></li>
-      <li><a href="https://www.youtube.com/shorts/MrjQsSv3qU4" target="_blank" rel="noopener">⑦ 피부리셋 · 측두근·두피 백회 쓸어 올리기 (1:19)<br><span>측두근 너클 위아래(42번으로 통합) · 두피 백회 방향 쓸어 올리기 각 구역 6회(50번)</span></a></li>
+      <li><a href="https://www.youtube.com/shorts/FBuPZOVPn9U" target="_blank" rel="noopener">① 피부리셋 · 35살 이상 얼굴처짐 팔자주름·마리오네트 예방 마사지 (1:19)<br><span>갈고리 손가락 교근 풀기 · 코 옆 큰 원·입꼬리내림근 풀기는 기존 동작과 겹침</span></a></li>
+      <li><a href="https://www.youtube.com/shorts/6LKy2AcMTFA" target="_blank" rel="noopener">② 피부리셋 · 팔자주름 뿌리 찾았다 (0:43)<br><span>비근 뿌리~콧방울 작은 원(콧방울 옆 풀기와 겹침) · 귀 뒤→목 쓸어내리기(귀·목 림프와 겹침) — 오일·크림 먼저 바르라는 당부 확인</span></a></li>
+      <li><a href="https://www.youtube.com/shorts/KFZ7Ff3vvbU" target="_blank" rel="noopener">③ 피부리셋 · 7일 예뻐지는 얼굴PT 교근·측두근 (1:42)<br><span>교근 너클 위아래 10회씩 아래로 2세트 · 측두근 너클 위아래(7편과 통합) — 입 벌리고, 호호바오일·크림 권장</span></a></li>
+      <li><a href="https://www.youtube.com/shorts/gKgclRurAAk" target="_blank" rel="noopener">④ 피부리셋 · 3곳만 꼬집으면 동안피부 (0:34)<br><span>흉쇄유돌근 꼬집기 · 눈썹 꼬집기 · 입꼬리 옆 지창혈 꼬집기 — 맨얼굴 마찰 자극 주의</span></a></li>
+      <li><a href="https://www.youtube.com/shorts/9X5V62t2zo4" target="_blank" rel="noopener">⑤ 피부리셋 · 손도 안 대고 팔자주름 없애는 운동 (0:45)<br><span>혀로 원 그리기 · 혀 다리미질 · 팔자·볼 톡톡 두드리기</span></a></li>
+      <li><a href="https://www.youtube.com/shorts/IGjDXsNQcNc" target="_blank" rel="noopener">⑥ 피부리셋 · 목주름·이중턱·팔자주름 목·턱 스트레칭 (1:09)<br><span>정수리→귀 위·턱선→귀 앞 톡톡 · 가슴 누르고 고개 젖히기(목 뒤로 젖히기와 겹침) · 고개 좌우 돌리기(목 좌우 돌리기와 겹침)</span></a></li>
+      <li><a href="https://www.youtube.com/shorts/MrjQsSv3qU4" target="_blank" rel="noopener">⑦ 피부리셋 · 측두근·두피 백회 쓸어 올리기 (1:19)<br><span>측두근 너클 위아래(3편과 통합) · 두피 백회 방향 쓸어 올리기 각 구역 6회</span></a></li>
     </ul>
   </section>
 </div>
@@ -625,387 +647,46 @@ const SRC = {
   reset7: { label: '피부리셋 · 측두근·두피', url: 'https://www.youtube.com/shorts/MrjQsSv3qU4' }
 };
 
-const CAT_LABEL = { eye: '이마·눈가', face: '볼·입가·턱선', mouth: '입꼬리 운동', lymph: '두피·귀·목 림프', neck: '손 안 대고 윤곽' };
+const CAT_LABEL = { eye: '이마·눈가', face: '볼·팔자·턱', lymph: '두피·림프', neck: '목 스트레칭', mouth: '입가·입꼬리' };
 
-const EXERCISES = [
-  {
-    id: 1, cat: 'eye', seconds: 40, title: '미간·눈썹 안쪽 원형 풀기',
-    merged: '3개 출처 통합',
-    how: '눈을 감고 양손 검지 끝을 미간과 눈썹 안쪽에 가볍게 대고, 작은 원을 그리듯 천천히 풀어 줍니다. 이어서 눈썹 안쪽부터 눈 주변으로 살짝 옮겨 가며 지그시 눌러 줍니다. 세게 누르지 마세요.',
-    effect: '눈을 찡그리며 뭉치기 쉬운 미간·눈썹 주변의 긴장 완화에 도움을 줍니다. 눈 주변 피로가 풀리면 표정이 한결 편안해 보입니다.',
-    sources: [SRC.skin, SRC.jjang, SRC.mate]
-  },
-  {
-    id: 2, cat: 'eye', seconds: 40, title: '관자놀이 원형 마사지',
-    merged: '3개 출처 통합',
-    how: '주먹을 가볍게 쥐고 손가락 마디(또는 검지 끝)를 관자놀이에 대고, 피부가 살짝 움직일 정도의 힘으로 작게 원을 그리며 천천히 풀어 줍니다.',
-    effect: '측두근의 긴장을 완화하고 관자놀이 주변 혈류를 돕습니다. 머리가 무겁거나 눈이 뻑뻑할 때 개운함을 느끼기 좋아요.',
-    sources: [SRC.mate, SRC.park, SRC.tiger]
-  },
-  {
-    id: 3, cat: 'eye', seconds: 40, title: '이마 쓸어올리기',
-    merged: '2개 출처 통합',
-    how: '주먹을 가볍게 쥐고 눈썹 위 이마에 대고, 미간에서 이마 끝까지 양옆 위쪽으로 한 방향으로 천천히 쓸어 올립니다. 피부를 늘리지 않을 만큼 부드럽게 하세요.',
-    effect: '이마 근육의 긴장을 풀어 주고 이마 주변 순환에 도움을 줍니다. 자주 찡그리는 분에게 좋은 이완 동작입니다.',
-    sources: [SRC.park, SRC.tiger]
-  },
-  {
-    id: 4, cat: 'eye', seconds: 40, title: '눈썹→관자놀이 쓸어주기',
-    how: '양손 검지·중지를 눈썹 안쪽에 대고, 눈썹을 따라 관자놀이 방향으로 가볍게 쓸어 줍니다. 양쪽 동시에 천천히 반복하세요.',
-    effect: '눈가 주변의 뻑뻑함과 피로를 덜어 주고, 눈썹 위 근육의 긴장 완화에 도움이 됩니다.',
-    sources: [SRC.tiger]
-  },
-  {
-    id: 5, cat: 'eye', seconds: 40, title: '눈 아래→관자놀이 쓸어주기',
-    merged: '2개 출처 통합',
-    how: '검지 또는 중지의 마디를 눈 아래(안륜근 상부)에 가볍게 대고, 눈 바깥쪽 끝을 지나 관자놀이까지 부드럽게 쓸어 줍니다.',
-    effect: '눈가 부기와 피로 완화에 도움을 주는 부드러운 쓸기 동작입니다. 눈 주위는 얇은 피부라 아프지 않을 정도로만 하세요.',
-    sources: [SRC.mate, SRC.tiger]
-  },
-  {
-    id: 6, cat: 'face', seconds: 40, title: '콧방울 옆·입가(팔자) 풀기',
-    merged: '3개 출처 통합',
-    how: '양손 검지 끝을 콧방울 옆에 대고 작은 원을 그리듯 부드럽게 풀어 준 뒤, 입가에서 콧방울 옆(팔자 라인)을 따라 위로 가볍게 쓸어 올립니다.',
-    effect: '코 옆과 입가 주변의 긴장을 풀어 입가 라인이 한결 부드러워 보이는 데 도움이 됩니다.',
-    sources: [SRC.skin, SRC.jjang, SRC.tiger]
-  },
-  {
-    id: 7, cat: 'face', seconds: 40, title: '인중·입 주변 풀어주기',
-    how: '검지 손가락을 인중에 가로로 가볍게 대고, 인중과 입 주변을 작은 원을 그리듯 살살 풀어 줍니다. 입은 편하게 두세요.',
-    effect: '인중과 입 주변이 긴장되면 팔자 라인이 도드라져 보입니다. 가볍게 풀어 주면 입가 표정이 한결 편안해져요.',
-    sources: [SRC.skin]
-  },
-  {
-    id: 8, cat: 'face', seconds: 40, title: '저작근(턱 옆) 원형 풀기',
-    how: '손가락 마디나 손끝을 턱 옆 볼록한 근육(저작근)에 대고, 이를 꽉 물지 말고 턱에 힘을 뺀 채 부드럽게 원을 그리며 풀어 줍니다.',
-    effect: '이 악물기로 뭉치기 쉬운 턱 근육의 긴장을 완화해 턱 주변이 편안해 보이는 데 도움이 됩니다.',
-    sources: [SRC.skin]
-  },
-  {
-    id: 9, cat: 'face', seconds: 40, title: '턱선→귀 앞 쓸어올리기',
-    merged: '3개 출처 통합',
-    how: '가볍게 쥔 주먹(또는 손가락 마디)을 턱끝·턱 아래에 대고, 턱선을 따라 귀 앞·귀 아래까지 천천히 쓸어 올립니다. 양쪽 번갈아 반복하세요.',
-    effect: '저작근과 턱선 주변의 긴장을 완화하고 턱 주변 순환에 도움을 줍니다. 세게 밀지 말고 살짝 쓸듯이 하세요.',
-    sources: [SRC.mate, SRC.park, SRC.tiger]
-  },
-  {
-    id: 10, cat: 'face', seconds: 40, title: '귀 앞~턱 중앙 쓸어내리기',
-    how: '입을 살짝 벌린 채, 귀 앞에서 시작해 턱 가운데(턱 중앙) 방향으로 손끝으로 부드럽게 눌러 내려옵니다. 양쪽 번갈아 천천히 반복하세요.',
-    effect: '귀 앞과 턱 아래 주변을 부드럽게 자극해 턱 주변의 긴장 완화와 순환에 도움을 줍니다.',
-    sources: [SRC.kim]
-  },
-  {
-    id: 11, cat: 'face', seconds: 40, title: '광대 아래 잡고 위로 올리기',
-    how: '양손을 가볍게 쥔 주먹으로 광대 아래(볼따구 위)를 살짝 잡고, 세게 누르지 말고 위로 올리듯 천천히 반복합니다.',
-    effect: '볼 중앙 위쪽 근육을 부드럽게 깨워 주는 동작이에요. 뻐근한 정도가 적당하고, 멍 들 정도로 세게 하지 마세요.',
-    sources: [SRC.ehyun]
-  },
-  {
-    id: 12, cat: 'face', seconds: 40, title: '광대 아래→측두→이마 쓸어 올리기',
-    how: '같은 주먹 자세로 광대 아래에서 시작해 관자놀이(측두)를 거쳐 이마까지 한 번에 위로 쓸어 올립니다. 천천히 반복하세요.',
-    effect: '볼에서 이마로 올리는 방향을 따라 얼굴 근육을 부드럽게 풀어 주어, 표정이 한결 매끈해 보이는 데 도움이 됩니다.',
-    sources: [SRC.ehyun]
-  },
-  {
-    id: 13, cat: 'face', seconds: 40, title: '광대→귀 앞으로 쓸어 주기',
-    merged: '2개 출처 통합',
-    how: '검지·중지를 광대(코 옆~광대 위)에 대고, 귀 앞 방향으로 가볍게 쓸어 줍니다. 광대 아래는 삼차신경이 지나는 곳이라 너무 세게 누르지 마세요.',
-    effect: '옆광대 주변의 긴장을 정돈하고 볼 주변 순환에 도움을 주는 쓸기 동작입니다.',
-    sources: [SRC.mate, SRC.tiger]
-  },
-  {
-    id: 14, cat: 'face', seconds: 40, title: '입가→이마 중앙 쓸어올리기',
-    how: '검지·중지를 입가에 대고, 얼굴 가운데를 지나 이마 중앙까지 부드럽게 쓸어 올립니다. 양손을 번갈아 천천히 반복하세요.',
-    effect: '얼굴 중심을 따라 위로 쓸어 주며 입가·볼·이마의 긴장을 고르게 풀어 주는 동작입니다.',
-    sources: [SRC.tiger]
-  },
-  {
-    id: 15, cat: 'face', seconds: 40, title: '옆머리 누르고 입술 앞으로 내밀기',
-    how: '양손바닥으로 옆머리(귀 위 관자 부위)를 가볍게 누른 채, 입술을 앞으로 모아 ‘우’ 모양으로 내밀었다가 놓아 줍니다.',
-    effect: '입 주변 근육의 긴장을 풀고 표정 근육을 고르게 사용해 입꼬리 주변을 부드럽게 만드는 데 도움을 줍니다.',
-    sources: [SRC.vitdam]
-  },
-  {
-    id: 16, cat: 'face', seconds: 40, title: '입술밑 고정하고 스마일',
-    how: '양손 검지를 입술 아래(입꼬리 밑)에 가볍게 대어 고정한 채, 입꼬리만 위로 올려 미소 짓고 천천히 풀어 줍니다.',
-    effect: '입꼬리를 올리는 근육을 직접 써 보는 연습으로, 처지는 느낌이 드는 입 주변을 가볍게 깨워 줍니다.',
-    sources: [SRC.vitdam]
-  },
-  {
-    id: 17, cat: 'face', seconds: 40, title: '엄지를 코옆에 누르고 스마일',
-    how: '양 엄지를 콧방울 옆에 가볍게 대고 지그시 누른 채, 입꼬리를 위로 올려 스마일을 만들었다가 힘을 뺍니다.',
-    effect: '코 옆과 입꼬리 주변을 함께 자극해 웃는 표정 근육이 자연스럽게 쓰이도록 돕습니다.',
-    sources: [SRC.vitdam]
-  },
-  {
-    id: 18, cat: 'lymph', seconds: 40, title: '두피 이완 (정수리 눌러 풀기)',
-    how: '양손 손끝을 모아 정수리 두피에 대고, 피부를 잡아 움직이듯 지그시 눌렀다 풀기를 천천히 반복합니다. 손톱은 세우지 마세요.',
-    effect: '머리 두피의 긴장을 풀어 머리가 한결 가볍게 느껴지는 데 도움이 됩니다.',
-    sources: [SRC.park]
-  },
-  {
-    id: 19, cat: 'lymph', seconds: 40, title: '귀 앞·뒤 림프 마사지',
-    merged: '4개 출처 통합',
-    how: '검지·중지 끝을 귀 앞에 대고 위에서 아래로 부드럽게 쓸어내리고, 이어서 귓불 뒤 오목한 곳을 작은 원을 그리며 풀어 줍니다.',
-    effect: '귀 주변은 림프절과 근육이 모여 있는 부위예요. 세게 누르지 않고 편안하게 풀어 주면 귀·목 주변의 긴장 완화와 순환에 도움이 됩니다.',
-    sources: [SRC.jjang, SRC.mate, SRC.park, SRC.tiger]
-  },
-  {
-    id: 20, cat: 'lymph', seconds: 40, title: '목 옆→쇄골 쓸어내리기',
-    merged: '3개 출처 통합',
-    how: '고개를 살짝 돌려 드러난 목 옆 근육(흉쇄유돌근)을 귀 아래에서 쇄골 방향으로 손가락으로 가볍게 쓸어내린 뒤, 손바닥 전체로 목 옆→쇄골까지 부드럽게 쓸어내려 마무리합니다.',
-    effect: '목 옆 근육의 긴장을 완화하고 목 주변 순환을 돕는 이완 동작입니다. 아프지 않을 정도로 매우 가볍게 하세요.',
-    sources: [SRC.jjang, SRC.park, SRC.tiger]
-  },
-  {
-    id: 21, cat: 'lymph', seconds: 40, title: '전체 림프 마무리 (이마→쇄골)',
-    how: '손바닥으로 이마에서 시작해 관자놀이→귀 아래→목 옆→쇄골 순서로 끊지 않고 이어서 부드럽게 쓸어내립니다. 양쪽을 번갈아 반복하세요.',
-    effect: '얼굴 전체를 한 방향으로 부드럽게 쓸어 순환에 도움을 주는 마무리 동작입니다.',
-    sources: [SRC.tiger]
-  },
-  {
-    id: 22, cat: 'neck', seconds: 40, title: '목 밑 누르고 고개 뒤로 젖혀 턱 밑 늘리기',
-    how: '양손 손끝을 목 밑(쇄골 위)에 대고 아래로 가볍게 누른 채, 고개를 천천히 뒤로 젖혀 턱 밑과 목 앞쪽을 늘였다가 돌아옵니다.',
-    effect: '평소 앞으로 숙이며 굳는 목 앞쪽과 턱 밑 근육을 늘여 주어 목과 턱선 주변이 개운해지는 데 도움이 됩니다.',
-    sources: [SRC.yunha]
-  },
-  {
-    id: 23, cat: 'neck', seconds: 40, title: '목 밑 누르고 고개 좌우로 돌리기',
-    how: '양손 손끝을 목 밑(쇄골 위)에 대고 누른 채, 고개를 왼쪽으로 천천히 돌렸다가 오른쪽으로 돌리기를 반복합니다.',
-    effect: '목 옆 근육의 긴장을 풀고 목을 부드럽게 회전할 수 있도록 도와줍니다.',
-    sources: [SRC.yunha]
-  },
-  {
-    id: 24, cat: 'neck', seconds: 40, title: '목 밑 누르고 고개 어깨로 기울이기',
-    how: '양손 손끝을 목 밑(쇄골 위)에 대고 누른 채, 고개를 한쪽 어깨 쪽으로 천천히 기울여 늘였다가 반대쪽도 반복합니다.',
-    effect: '목 옆 근육을 옆 방향으로 늘여 주어 목이 뻣뻣할 때 풀어 주는 데 도움이 됩니다.',
-    sources: [SRC.yunha]
-  },
-  /* ── 입꼬리 운동 (유튜브 7편) ── */
-  {
-    id: 25, cat: 'mouth', seconds: 30, sourceTag: '이재운',
-    caps: ['① 입꼬리 아래 찾기', '② 작은 원 그리기'],
-    title: '입꼬리내림근 근막 이완',
-    how: '입꼬리 바로 아래 약 1cm, 턱으로 향하는 지점을 검지나 중지 끝으로 찾습니다. 피부를 세게 문지르지 말고 작은 원을 그리며 근육 안쪽이 천천히 풀리도록 30초 동안 지그시 눌러 줍니다. (원본 영상은 15초 안내)',
-    effect: '입꼬리를 아래로 당기는 입꼬리내림근의 긴장을 풀어 주는 이완 마사지예요. 입가를 자주 다무는 분은 이 부위가 단단하게 느껴질 수 있습니다.',
-    sources: [SRC.lee]
-  },
-  {
-    id: 26, cat: 'mouth', seconds: 30, sourceTag: '이재운',
-    caps: ['① 턱끝 잡기', '② 아래로 쓸어내리기'],
-    title: '턱끝근 이완 쓸어내리기',
-    how: '엄지로 턱 아래를 가볍게 받치고, 양쪽 검지 끝을 뾰족하게 긴장된 턱끝에 대고 위에서 아래로 부드럽게 쓸어내립니다. 힘을 빼고 30초 동안 천천히 반복하세요. (원본 영상은 15초 안내)',
-    effect: '긴장하면 입 주변 전체를 아래로 끌어당기는 턱끝근(멘탈리스)을 부드럽게 풀어 주는 마사지예요.',
-    sources: [SRC.lee]
-  },
-  {
-    id: 27, cat: 'mouth', seconds: 30, rep: '15초 + 15초', sourceTag: '피알남 김홍석',
-    caps: ['① 근육 끝선 누르기', '② 뼈 맞닿은 곳 풀기'],
-    title: '턱끝근(멘탈리스) 이완 마사지',
-    how: '입술을 오므려 턱에 힘을 주면 울퉁불퉁하게 솟는 턱끝근(멘탈리스)의 끝선을 두 손으로 찾습니다. 끝선을 지그시 누르고 아래로 당겨 15초, 이어서 뼈와 맞닿은 조금 아래 부위를 같은 방법으로 눌러 15초 풀어 줍니다.',
-    effect: '턱끝근이 수축하면 입꼬리가 아래로 내려갑니다. 과하게 긴장한 턱끝근을 풀어 주면 입 주변이 한결 편안해집니다.',
-    sources: [SRC.prnam]
-  },
-  {
-    id: 28, cat: 'mouth', seconds: 30, sourceTag: 'JTBC 닥터의 승부',
-    caps: ['① 준비', '② 아~ 벌리기'],
-    title: "입 주변 풀기 '아~' 이완",
-    how: "입을 크게 벌려 '아~' 소리를 내며 입 주변 근육을 먼저 충분히 풀어 줍니다. 턱을 편하게 떨어뜨리고 '아~'를 편안하게 반복하세요. 영상에 정해진 시간이 없어 30초로 잡았어요.",
-    effect: '굳어 있는 입 주변 근육을 먼저 이완해, 이어지는 입꼬리 운동이 잘 되도록 준비하는 동작입니다.',
-    sources: [SRC.jtbc]
-  },
-  {
-    id: 29, cat: 'mouth', seconds: 65, rep: '15초 × 3세트', sourceTag: '피알남 김홍석',
-    caps: ['① 준비', '② 옆으로 당겨 유지'],
-    title: '입꼬리 옆으로 당기기 (소근)',
-    how: "입을 다물고 입꼬리를 양옆으로 최대한 넓게 당깁니다. '히~' 하고 찡그리듯 당긴 모양을 15초 유지하고 10~15초 쉬기를 세 번 반복하세요. 처음엔 얼얼하게 느껴질 수 있어요.",
-    effect: '입꼬리를 옆으로 당기는 소근(리스리우스)을 단련해, 입 주변 근육의 힘 균형을 맞추는 데 도움이 됩니다.',
-    sources: [SRC.prnam]
-  },
-  {
-    id: 30, cat: 'mouth', seconds: 65, rep: '15초 × 3세트', sourceTag: '피알남 김홍석',
-    caps: ['① 옆으로 당기기', '② 위로 올려 유지'],
-    title: '광대근 입꼬리 올리기 (큰·작은광대근)',
-    how: '입꼬리를 양옆으로 당긴 상태에서, 광대뼈에 입꼬리를 걸어 올리듯 위로 힘껏 끌어올립니다. 눈은 찡그리지 말고 15초 유지, 10초 쉬기로 세 번 반복하세요.',
-    effect: '입꼬리를 위로 올리는 큰광대근·작은광대근을 단련해, 처진 입꼬리와 팔자 라인 관리에 도움이 됩니다.',
-    sources: [SRC.prnam]
-  },
-  {
-    id: 31, cat: 'mouth', seconds: 65, rep: '15초 × 3세트', sourceTag: '이재운',
-    caps: ['① 치아 맞대기', '② 귀 쪽으로 당기기'],
-    title: "'음~' 입꼬리 옆으로 당기기",
-    how: "위아래 치아를 살짝 맞닿게 하고 턱에 힘은 뺍니다. '음~' 하며 입꼬리를 양옆으로 귀 쪽까지 넓게 당긴 채 15초 유지하고, 힘을 뺐다가 세 번 반복하세요. 치아를 꽉 물지 마세요.",
-    effect: '입꼬리를 올리는 입꼬리올림근을 깨워, 아래로 처지는 힘과의 균형을 맞추는 데 도움이 됩니다.',
-    sources: [SRC.lee]
-  },
-  {
-    id: 32, cat: 'mouth', seconds: 65, rep: '15초 × 3세트', sourceTag: '이재운',
-    caps: ['① 옆으로 당기기', '② 광대 올리기'],
-    title: '광대 리프트 (눈가 주름 방지)',
-    how: '입꼬리를 옆으로 당긴 상태 그대로, 앞볼이 위로 올라오게 입꼬리를 더 높이 올려 15초 유지합니다. 눈가가 접히지 않도록 두 검지로 눈 바깥쪽·광대 위 피부를 가볍게 받쳐 주세요. 세 번 반복합니다.',
-    effect: '광대 주변 근육을 위로 끌어올리는 동작으로, 눈가에 주름이 생기지 않게 하며 볼 볼륨감 있는 표정을 돕습니다.',
-    sources: [SRC.lee]
-  },
-  {
-    id: 33, cat: 'mouth', seconds: 40, rep: '10초 × 3회', sourceTag: '권병소',
-    caps: ['① 검지로 올리기', '② 떼고 유지'],
-    title: '입꼬리 올리기 10초 스트레칭',
-    how: '양손 검지 끝을 입꼬리에 대고 위로 최대한 올린 다음, 손가락을 떼고 올라간 모양 그대로 10초 유지합니다. 힘을 빼고 세 번 반복하세요. 입가 주름이 걱정되면 손가락을 떼지 말고 살짝 누른 채 유지해도 좋습니다.',
-    effect: '입꼬리를 올리는 근육을 직접 수축시켜, 입꼬리가 자연스럽게 올라간 상태를 기억하도록 돕습니다.',
-    sources: [SRC.kwon]
-  },
-  {
-    id: 34, cat: 'mouth', seconds: 40, rep: '10회 반복', sourceTag: '얼핏닥터 · 화면 자막 확인',
-    caps: ['① 이~', '② 오~'],
-    title: "구각 거상 '이~ 오~' 운동",
-    how: "바른 자세로 정면을 바라봅니다. '이~' 하며 입꼬리를 옆으로 넓게 펴고 뺨을 위로 올린 다음, '오~' 하며 입술을 오므려 코 밑을 쭉 늘립니다. 이 한 쌍을 10회 반복하세요. 영상은 바로 따라 하는 구성이라 휴식 안내가 없어, 10회를 40초에 맞춰 따라 하도록 잡았어요.",
-    effect: "미소근육인 입꼬리올림근과 소근(구각 거상근)을 함께 단련하는 얼핏클리닉의 '미소 훈련' 동작입니다.",
-    sources: [SRC.ulfit]
-  },
-  {
-    id: 35, cat: 'mouth', seconds: 30, rep: '반복', sourceTag: 'JTBC 닥터의 승부',
-    caps: ['① 발음하기', '② 이~ 미소 유지'],
-    title: "'김치·위스키~' '이-' 입꼬리 당기기",
-    how: "'아~'로 입 주변을 푼 뒤, '김치', '위스키'처럼 입술을 옆으로 당기는 소리를 냅니다. 이어서 '이-' 하며 입꼬리를 양쪽 위로 넓게 당긴 미소를 잠깐 유지했다가 풀기를 반복하세요. 영상에 시간 안내가 없어 30초로 잡았어요.",
-    effect: '입꼬리를 당기는 근육을 말할 때처럼 자연스럽게 써 주는 동작으로, 미소 짓는 표정 근육을 깨우는 데 도움이 됩니다.',
-    sources: [SRC.jtbc]
-  },
-  {
-    id: 36, cat: 'mouth', seconds: 40, rep: '10초 × 최대 4회', sourceTag: 'Danielle Collins',
-    caps: ['① 입술 말기', '② 올려서 유지'],
-    title: 'Lip Tuck — 입술 말아 입꼬리 올리기',
-    how: '입술을 안으로 말아 넣고 입꼬리를 위로 올립니다. 이때 입가에 생기는 주름을 검지로 부드럽게 펴 주며 10초 유지하고, 힘을 뺐다가 다시 반복합니다. 최대 4회까지 해 보세요.',
-    effect: '입술을 말아 넣은 채 입꼬리를 올려, 입 주변 근육을 자극하고 입가 라인을 매끄럽게 보이는 데 도움이 되는 페이스 요가입니다.',
-    sources: [SRC.dc30]
-  },
-  {
-    id: 37, cat: 'mouth', seconds: 80, rep: '20초 × 4회', sourceTag: 'Danielle Collins',
-    caps: ['① 입술 말기', '② 20초 유지'],
-    title: 'Lip Tuck 20초 — 입술 말아 입꼬리 올리기',
-    how: '입술을 안으로 말아 넣고 입꼬리를 위로 올린 다음, 검지로 입가에 생기는 주름을 부드럽게 펴 줍니다. 그대로 20초 유지하고, 힘을 뺐다가 세 번 더 반복하세요.',
-    effect: '30초 페이스 요가보다 유지 시간이 긴 립 턱으로, 입꼬리를 올리는 근육을 조금 더 오래 써 주는 동작입니다.',
-    sources: [SRC.dc3]
-  },
-  {
-    id: 38, cat: 'mouth', seconds: 30, rep: '호흡 반복', sourceTag: 'Danielle Collins',
-    caps: ['① 검지 대기', '② 호흡하기'],
-    title: '가벼운 미소 + 검지 지압 호흡',
-    how: '입을 다문 채 가볍게 미소 짓고, 양쪽 검지 끝을 입꼬리 바깥쪽에 가볍게 댑니다. 그 자리에서 어깨 힘을 빼고 코로 깊게 숨을 들이쉬고 내쉬기를 반복하세요. 영상에 시간 안내가 없어 30초로 잡았어요.',
-    effect: '입꼬리 바깥쪽을 가볍게 지압하며 깊게 호흡해, 얼굴 주변의 긴장을 풀고 순환을 돕는 이완 동작입니다.',
-    sources: [SRC.dc3]
-  },
-  {
-    id: 39, cat: 'mouth', seconds: 30, rep: '천천히 반복', sourceTag: 'Danielle Collins',
-    caps: ['① 치아 감싸기', '② 고개 젖히기'],
-    title: '치아 감싸고 고개 뒤로 젖히기 (Wrap Lips with Head Tilt)',
-    how: '입술로 위아래 치아를 감싸고 가볍게 미소 짓습니다. 검지로 입가 주름이 접히지 않게 펴 주며, 고개를 천천히 뒤로 젖혔다가 제자리로 돌아옵니다. 목이 아프지 않은 범위에서 반복하세요. 영상에 시간 안내가 없어 30초로 잡았어요.',
-    effect: '입술로 치아를 감싸 입 주변 근육을 쓰면서 고개를 젖혀 목 앞쪽까지 함께 늘여 주는 페이스 요가 동작입니다.',
-    sources: [SRC.dc3]
-  },
-  /* ── 피부리셋 쇼츠 7편 (겹치는 동작 제외·통합) ── */
-  {
-    id: 40, cat: 'face', seconds: 40, rep: '한쪽 20회', sourceTag: '피부리셋',
-    caps: ['① 갈고리 손가락 대기', '② 교근 걸어 풀기'],
-    title: '교근 갈고리 이완 (속근육 풀기)',
-    how: '입을 살짝 벌리고 검지·중지를 갈고리 모양으로 구부려 턱 옆 교근(볼록한 씹는 근육)의 아래쪽 가장자리에 겁니다. 피부를 비비지 말고 속 근육을 살짝 걸어 올리듯 부드럽게 흔들며 풀어 줍니다. 한쪽 20회, 반대쪽도 같게 하세요. 입에 힘을 빼고 진행하세요.',
-    effect: '이 악물기로 뭉치기 쉬운 교근을 안쪽에서 직접 풀어 주는 동작이에요. 교근의 긴장이 풀리면 턱선이 한결 부드러워 보이는 데 도움이 됩니다.',
-    sources: [SRC.reset1]
-  },
-  {
-    id: 41, cat: 'face', seconds: 40, rep: '10회 × 2세트', sourceTag: '피부리셋',
-    caps: ['① 너클 대기', '② 위아래로 흔들기'],
-    title: '교근 너클 위아래 흔들기',
-    how: '이를 꽉 물어 볼록해지는 턱 옆 교근을 찾은 뒤 입을 편하게 벌립니다. 주먹을 가볍게 쥐어 너클(손가락 마디)을 귀 앞 교근에 대고, 피부를 문지르지 말고 근육을 잡은 채 위아래로 빠르게 흔들어 풉니다. 10회씩 조금씩 아래로 내려가며 한 세트, 양쪽 두 세트 하세요.',
-    effect: '교근의 긴장을 풀어 얼굴이 넓어 보이거나 턱이 뭉쳐 보이는 느낌을 덜어 주는 데 도움이 됩니다. 건조하면 호호바오일·크림을 발라 주세요.',
-    sources: [SRC.reset3]
-  },
-  {
-    id: 42, cat: 'eye', seconds: 40, rep: '양쪽 반복', sourceTag: '피부리셋', merged: '쇼츠 2편 통합',
-    caps: ['① 귀 위 너클 대기', '② 위로 넓게 흔들기'],
-    title: '측두근 너클 위아래 풀기',
-    how: '주먹을 가볍게 쥐고 너클을 귀 바로 위 관자 부위에 댑니다. 측두근은 넓기 때문에 귀 위에서 시작해 정수리 방향으로 조금씩 올라가며 위아래로 흔들어 풀어 줍니다. 뻐근한 곳은 조금 더 오래 풀어 주고 양쪽 모두 반복하세요. 원본은 아침·저녁 하루 두 번을 권해요.',
-    effect: '긴장하면 관자놀이가 뭉쳐 머리가 무겁게 느껴질 수 있는 측두근을 풀어 주는 동작이에요.',
-    sources: [SRC.reset3, SRC.reset7]
-  },
-  {
-    id: 43, cat: 'lymph', seconds: 30, rep: '한쪽씩 반복', sourceTag: '피부리셋',
-    caps: ['① 목 옆 살 잡기', '② 꼬집어 풀기'],
-    title: '흉쇄유돌근 꼬집어 풀기',
-    how: '고개를 살짝 돌려 목 옆에서 드러나는 흉쇄유돌근(귀 뒤에서 쇄골로 이어지는 목 옆 근육)을 엄지와 검지로 부드럽게 잡습니다. 아프지 않을 정도로 살짝 꼬집어 들어 올렸다 놓기를 반복하며 풀어 줍니다. 한쪽씩 천천히, 목과 어깨에 힘을 뺀 채 하세요.',
-    effect: '목 옆 근육의 긴장을 풀어 목선과 턱 아래가 한결 가벼워 보이는 데 도움이 됩니다.',
-    sources: [SRC.reset4]
-  },
-  {
-    id: 44, cat: 'eye', seconds: 30, rep: '한쪽씩 반복', sourceTag: '피부리셋',
-    caps: ['① 눈썹 잡기', '② 꼬집어 풀기'],
-    title: '눈썹 꼬집어 풀기',
-    how: '한 손의 엄지와 검지로 눈썹을 가볍게 잡고, 눈썹 뼈를 따라 안쪽에서 바깥쪽으로 조금씩 옮기며 부드럽게 꼬집어 풉니다. 한쪽을 다 풀면 반대쪽도 같은 방법으로 하세요. 눈 주위는 얇은 피부라 살살 하세요.',
-    effect: '눈을 찡그리며 굳기 쉬운 눈썹 주변의 긴장을 풀어 주어 눈가가 한결 편안해 보이는 데 도움이 됩니다.',
-    sources: [SRC.reset4]
-  },
-  {
-    id: 45, cat: 'face', seconds: 30, rep: '한쪽씩 반복', sourceTag: '피부리셋',
-    caps: ['① 지창혈 잡기', '② 살살 꼬집기'],
-    title: '입꼬리 옆(지창혈) 꼬집어 풀기',
-    how: '입에 힘을 뺀 채 입꼬리 양옆 살짝 들어간 지점(지창혈)을 엄지와 검지로 부드럽게 잡습니다. 살살 꼬집어 들어 올렸다 놓기를 반복하며 풀어 줍니다. 힘들면 한쪽씩 차례로 하세요.',
-    effect: '입가 근육의 긴장을 풀어 입가의 세로 잔주름과 처진 입꼬리 관리에 도움이 되는 마사지예요.',
-    sources: [SRC.reset4]
-  },
-  {
-    id: 46, cat: 'face', seconds: 40, rep: '정·역방향', sourceTag: '피부리셋',
-    caps: ['① 시계 방향', '② 반대 방향'],
-    title: '혀로 입 안쪽 원 그리기',
-    how: '입을 다물고 혀를 입 안쪽 벽에 댄 채 천천히 큰 원을 그립니다. 시계 방향으로 여러 바퀴, 이어서 반대 방향으로 같은 횟수만큼 그려 주세요. 손은 대지 않아요.',
-    effect: '혀 근육을 쓰면서 입 안쪽부터 탄력이 생기도록 도와 중안부·팔자 부위 관리에 도움이 되는 동작이에요.',
-    sources: [SRC.reset5]
-  },
-  {
-    id: 47, cat: 'face', seconds: 40, rep: '위→아래 반복', sourceTag: '피부리셋',
-    caps: ['① 혀끝 대기', '② 위→아래로 펴기'],
-    title: '혀로 팔자 부위 다리미질',
-    how: '입을 다물고 혀끝을 입 안쪽 윗잇몸 쪽(팔자주름이 지나는 부위)에 댑니다. 혀를 다리미라고 생각하고 그 부위를 위에서 아래로 천천히 쓸어내리며 펴 줍니다. 살살 반복하세요.',
-    effect: '혀끝으로 입 안쪽에서 팔자 부위를 쓸어 주어 입 주변 근육의 긴장을 풀고 탄력 관리에 도움이 됩니다.',
-    sources: [SRC.reset5]
-  },
-  {
-    id: 48, cat: 'face', seconds: 30, rep: '톡톡 반복', sourceTag: '피부리셋',
-    caps: ['① 손끝 대기', '② 톡톡 두드리기'],
-    title: '팔자·볼 손끝 톡톡 두드리기',
-    how: '손가락 끝을 모아 팔자주름과 볼 부위에 가볍게 댑니다. 손목 힘을 빼고 살살 톡톡 두드리며 부위를 조금씩 옮겨 가며 반복하세요. 세게 두드리지 마세요.',
-    effect: '얼굴 피부의 미세한 모세혈관을 자극해 순환에 도움을 주는 가벼운 두드리기 동작이에요.',
-    sources: [SRC.reset5]
-  },
-  {
-    id: 49, cat: 'lymph', seconds: 30, rep: '톡톡 반복', sourceTag: '피부리셋',
-    caps: ['① 정수리에서 귀 위로', '② 턱선에서 귀 앞으로'],
-    title: '정수리→귀 위·턱선→귀 앞 톡톡',
-    how: '어깨에 힘을 빼고 편하게 호흡합니다. 손끝으로 정수리부터 귀 위까지, 이어서 턱선부터 귀 앞까지 가볍게 톡톡 두드리며 옮겨 가요. 양쪽 모두 반복하세요.',
-    effect: '두피와 턱선 주변을 가볍게 두드려 굳은 목·턱 주변의 긴장을 풀어 주는 마무리 동작이에요.',
-    sources: [SRC.reset6]
-  },
-  {
-    id: 50, cat: 'lymph', seconds: 40, rep: '각 구역 6회', sourceTag: '피부리셋',
-    caps: ['① 손가락 빗 대기', '② 정수리로 쓸어 올리기'],
-    title: '두피 백회로 쓸어 올리기',
-    how: '손가락을 빗처럼 벌려 양쪽 귀 위 옆머리에서 시작해, 양 귀와 코끝이 만나는 정수리(백회) 방향으로 두피를 쓸어 올립니다. 6회씩 양옆·뒤·가운데 순서로 구역을 나눠 빗어 주세요. 손톱은 세우지 마세요.',
-    effect: '두피가 굳으면 순환이 잘 안 돼 얼굴도 처지기 쉽습니다. 두피를 정수리 방향으로 빗어 주며 두피 근육의 긴장을 풀어 주는 동작이에요.',
-    sources: [SRC.reset7]
-  }
-];
+const EXERCISES = [  {    id: 1, cat: "eye", seconds: 40,    title: "미간·눈썹 풀기", merged: "3동작 통합",    caps: ["① 미간·눈썹 원형 풀기", "② 눈썹 따라 관자로 쓸기"],    how: "눈을 감고 양손 검지 끝을 미간과 눈썹 안쪽에 가볍게 대고, 작은 원을 그리듯 천천히 풀어 줍니다. 이어서 눈썹 안쪽에서 관자놀이 방향으로 눈썹을 따라 부드럽게 쓸어 주고, 엄지와 검지로 눈썹을 안쪽에서 바깥쪽으로 살살 꼬집어 풀어 줍니다. 눈 주위는 얇은 피부라 세게 누르지 마세요.",    effect: "눈을 찡그리며 뭉치기 쉬운 미간·눈썹 주변의 긴장을 풀어 눈가 피로 완화와 편안한 표정에 도움을 줍니다.",    sources: [SRC.skin, SRC.jjang, SRC.mate, SRC.tiger, SRC.reset4]  },  {    id: 2, cat: "eye", seconds: 40,    title: "관자놀이(측두근) 풀기", merged: "2동작 통합",    caps: ["① 관자놀이 원형 풀기", "② 귀 위→정수리로 흔들기"],    how: "주먹을 가볍게 쥐고 손가락 마디(또는 검지 끝)를 관자놀이에 대고, 피부가 살짝 움직일 정도의 힘으로 작게 원을 그리며 천천히 풀어 줍니다. 이어서 귀 바로 위에서 시작해 정수리 방향으로 조금씩 올라가며 너클로 측두근을 위아래로 흔들어 풀어 줍니다. 뻐근한 곳은 조금 더 오래, 양쪽 모두 반복하세요.",    effect: "측두근의 긴장을 완화해 머리가 무겁거나 눈이 뻑뻑할 때 개운함을 느끼기 좋아요. 관자놀이 주변 혈류를 돕고, 아침·저녁 하루 두 번 하면 좋습니다.",    sources: [SRC.mate, SRC.park, SRC.tiger, SRC.reset3, SRC.reset7]  },  {    id: 3, cat: "eye", seconds: 40,    title: "이마·눈 아래 쓸어주기", merged: "2동작 통합",    caps: ["① 이마 위로 쓸어 올리기", "② 눈 아래→관자놀이"],    how: "주먹을 가볍게 쥐고 눈썹 위 이마에 대고, 미간에서 이마 끝까지 양옆 위쪽으로 천천히 쓸어 올립니다. 이어서 검지·중지의 마디를 눈 아래(안륜근 상부)에 가볍게 대고, 눈 바깥쪽 끝을 지나 관자놀이까지 부드럽게 쓸어 줍니다. 피부를 늘리지 않을 만큼 부드럽게 하세요.",    effect: "이마 근육의 긴장과 눈가의 뻑뻑함·부기, 피로 완화에 도움을 줍니다. 눈 주위는 얇은 피부라 아프지 않을 정도로만 하세요.",    sources: [SRC.park, SRC.tiger, SRC.mate]  },  {    id: 4, cat: "face", seconds: 40,    title: "콧방울 옆·팔자 풀기", merged: "3개 출처 통합",    caps: ["① 콧방울 옆 작은 원", "② 팔자 라인 따라 위로"],    how: "양손 검지 끝을 콧방울 옆에 대고 작은 원을 그리듯 부드럽게 풀어 준 뒤, 입가에서 콧방울 옆(팔자 라인)을 따라 위로 가볍게 쓸어 올립니다.",    effect: "코 옆과 입가 주변의 긴장을 풀어 입가 라인이 한결 부드러워 보이는 데 도움이 됩니다.",    sources: [SRC.skin, SRC.jjang, SRC.tiger]  },  {    id: 5, cat: "face", seconds: 40,    title: "인중·입 주변 풀어주기",    caps: ["① 인중에 검지 대기", "② 인중·입 주변 원형 풀기"],    how: "검지 손가락을 인중에 가로로 가볍게 대고, 인중과 입 주변을 작은 원을 그리듯 살살 풀어 줍니다. 입은 편하게 두세요.",    effect: "인중과 입 주변이 긴장되면 팔자 라인이 도드라져 보입니다. 가볍게 풀어 주면 입가 표정이 한결 편안해져요.",    sources: [SRC.skin]  },  {    id: 6, cat: "face", seconds: 40,    title: "교근(턱 옆) 이완", merged: "3동작 통합",    caps: ["① 너클로 위아래 흔들기", "② 갈고리 손가락으로 풀기"],    how: "이를 꽉 물지 말고 턱에 힘을 뺀 채, 손가락 마디나 손끝을 턱 옆 볼록한 교근에 대고 부드럽게 원을 그리며 풉니다. 이어서 입을 살짝 벌리고 검지·중지를 갈고리 모양으로 구부려 교근 아래 가장자리를 걸어 올리듯 흔들며 풀고, 너클을 귀 앞 교근에 대고 피부를 문지르지 않은 채 위아래로 빠르게 흔들어 줍니다. 한쪽씩 번갈아 반복하세요.",    effect: "이 악물기로 뭉치기 쉬운 교근을 안쪽까지 직접 풀어 주어 턱 근육의 긴장 완화와 부드러운 턱선에 도움이 됩니다. 건조하면 호호바오일·크림을 발라 주세요.",    sources: [SRC.skin, SRC.reset1, SRC.reset3]  },  {    id: 7, cat: "face", seconds: 40,    title: "턱선·귀 앞 쓸기", merged: "2동작 통합",    caps: ["① 턱선→귀 앞 쓸어 올리기", "② 귀 앞→턱 중앙 쓸어내리기"],    how: "가볍게 쥔 주먹(또는 손가락 마디)을 턱끝·턱 아래에 대고, 턱선을 따라 귀 앞·귀 아래까지 천천히 쓸어 올립니다. 이어서 입을 살짝 벌린 채 귀 앞에서 턱 가운데 방향으로 손끝으로 부드럽게 눌러 내려옵니다. 양쪽 번갈아 반복하세요.",    effect: "저작근과 턱선 주변의 긴장을 완화하고 턱 주변 순환에 도움을 줍니다. 세게 밀지 말고 살짝 쓸듯이 하세요.",    sources: [SRC.mate, SRC.park, SRC.tiger, SRC.kim]  },  {    id: 8, cat: "face", seconds: 40,    title: "광대 리프팅·쓸어올리기", merged: "3동작 통합",    caps: ["① 광대→측두→이마 쓸어 올리기", "② 광대→귀 앞 쓸기"],    how: "양손을 가볍게 쥔 주먹으로 광대 아래를 살짝 잡고 위로 올리듯 천천히 반복합니다. 같은 주먹 자세로 광대 아래에서 관자놀이(측두)를 거쳐 이마까지 쓸어 올린 뒤, 검지·중지를 광대에 대고 귀 앞 방향으로 가볍게 쓸어 줍니다. 광대 아래는 세게 누르지 마세요.",    effect: "볼 중앙과 옆광대 근육을 부드럽게 풀고 깨워 표정이 매끈해 보이는 데 도움을 줍니다. 뻐근한 정도가 적당하고 멍 들 정도로 세게 하지 마세요.",    sources: [SRC.ehyun, SRC.mate, SRC.tiger]  },  {    id: 9, cat: "face", seconds: 40,    title: "입가→이마 쓸어올리기·볼 톡톡", merged: "2동작 통합",    caps: ["① 입가→이마 중앙 쓸어 올리기", "② 팔자·볼 톡톡 두드리기"],    how: "검지·중지를 입가에 대고, 얼굴 가운데를 지나 이마 중앙까지 부드럽게 쓸어 올립니다. 양손을 번갈아 천천히 반복한 뒤, 손가락 끝을 모아 팔자주름과 볼 부위를 살살 톡톡 두드려 마무리합니다. 세게 두드리지 마세요.",    effect: "입가·볼·이마의 긴장을 고르게 풀고, 가벼운 두드리기로 얼굴 피부의 순환에 도움을 줍니다.",    sources: [SRC.tiger, SRC.reset5]  },  {    id: 10, cat: "face", seconds: 40,    title: "옆머리 누르고 입술 내밀기",    caps: ["① 옆머리 누르고 입술 내밀기", "② 옆머리 누르기"],    how: "양손바닥으로 옆머리(귀 위 관자 부위)를 가볍게 누른 채, 입술을 앞으로 모아 “우” 모양으로 내밀었다가 놓아 줍니다.",    effect: "입 주변 근육의 긴장을 풀고 표정 근육을 고르게 사용해 입꼬리 주변을 부드럽게 만드는 데 도움을 줍니다.",    sources: [SRC.vitdam]  },  {    id: 11, cat: "face", seconds: 40,    title: "고정 스마일 (입술밑/코옆)", merged: "2동작 통합",    caps: ["① 입술밑 고정하고 스마일", "② 엄지 코옆 누르고 스마일"],    how: "양손 검지를 입술 아래(입꼬리 밑)에 가볍게 대어 고정한 채, 입꼬리만 위로 올려 미소 짓고 천천히 풀어 줍니다. 이어서 양 엄지를 콧방울 옆에 지그시 누른 채 입꼬리를 위로 올려 스마일을 만들었다가 힘을 뺍니다.",    effect: "입꼬리를 올리는 근육과 코 옆·입꼬리 주변을 함께 자극해 웃는 표정 근육이 자연스럽게 쓰이도록 돕습니다.",    sources: [SRC.vitdam]  },  {    id: 12, cat: "face", seconds: 40,    title: "혀 안쪽 원 그리기·팔자 다리미질", merged: "2동작 통합",    caps: ["① 혀로 입 안쪽 원 그리기", "② 혀로 팔자 다리미질"],    how: "입을 다물고 혀를 입 안쪽 벽에 댄 채 천천히 큰 원을 그립니다. 시계 방향으로 여러 바퀴, 이어서 반대 방향으로 같은 횟수만큼 그린 뒤, 혀끝을 입 안쪽 윗잇몸 쪽(팔자 부위)에 대고 위에서 아래로 다리미처럼 천천히 쓸어내립니다. 손은 대지 않아요.",    effect: "혀 근육을 쓰면서 입 안쪽부터 탄력이 생기도록 도와 중안부·팔자 부위 관리에 도움이 됩니다.",    sources: [SRC.reset5]  },  {    id: 13, cat: "lymph", seconds: 40,    title: "두피·백회 이완", merged: "3동작 통합",    caps: ["① 정수리 눌러 풀기", "② 두피 백회로 쓸어 올리기"],    how: "양손 손끝을 모아 정수리(백회) 두피에 대고, 피부를 잡아 움직이듯 지그시 눌렀다 풀기를 반복합니다. 이어서 손가락을 빗처럼 벌려 양쪽 귀 위에서 정수리 방향으로 두피를 쓸어 올리고, 정수리→귀 위와 턱선→귀 앞을 가볍게 톡톡 두드려 마무리합니다. 손톱은 세우지 마세요.",    effect: "두피의 긴장을 풀어 머리가 한결 가볍게 느껴지고, 두피 순환과 목·턱 주변 이완에 도움을 줍니다.",    sources: [SRC.park, SRC.reset6, SRC.reset7]  },  {    id: 14, cat: "lymph", seconds: 40,    title: "귀 앞·뒤 림프 마사지", merged: "4개 출처 통합",    caps: ["① 귀 앞·뒤 위치 잡기", "② 위→아래 쓸어내리기"],    how: "검지·중지 끝을 귀 앞에 대고 위에서 아래로 부드럽게 쓸어내리고, 이어서 귓불 뒤 오목한 곳을 작은 원을 그리며 풀어 줍니다.",    effect: "귀 주변은 림프절과 근육이 모여 있는 부위예요. 세게 누르지 않고 편안하게 풀어 주면 귀·목 주변의 긴장 완화와 순환에 도움이 됩니다.",    sources: [SRC.jjang, SRC.mate, SRC.park, SRC.tiger]  },  {    id: 15, cat: "lymph", seconds: 40,    title: "목 옆(흉쇄유돌근) 풀기·쓸어내리기", merged: "2동작 통합",    caps: ["① 목 옆→쇄골 쓸어내리기", "② 흉쇄유돌근 꼬집어 풀기"],    how: "고개를 살짝 돌려 드러난 목 옆 근육(흉쇄유돌근)을 엄지와 검지로 부드럽게 잡고, 아프지 않을 정도로 살짝 꼬집어 올렸다 놓기를 반복합니다. 이어서 귀 아래에서 쇄골 방향으로 손가락과 손바닥으로 가볍게 쓸어내립니다. 목과 어깨에 힘을 뺀 채 한쪽씩 천천히 하세요.",    effect: "목 옆 근육의 긴장을 완화하고 목 주변 순환을 도와 목선과 턱 아래가 한결 가벼워 보이는 데 도움이 됩니다.",    sources: [SRC.jjang, SRC.park, SRC.tiger, SRC.reset4]  },  {    id: 16, cat: "lymph", seconds: 40,    title: "전체 림프 마무리 (이마→쇄골)",    caps: ["① 이마에서 시작", "② 관자→귀 아래→목→쇄골"],    how: "손바닥으로 이마에서 시작해 관자놀이→귀 아래→목 옆→쇄골 순서로 끊지 않고 이어서 부드럽게 쓸어내립니다. 양쪽을 번갈아 반복하세요.",    effect: "얼굴 전체를 한 방향으로 부드럽게 쓸어 순환에 도움을 주는 마무리 동작입니다.",    sources: [SRC.tiger]  },  {    id: 17, cat: "neck", seconds: 40,    title: "목 밑 누르고 고개 뒤로 젖히기", merged: "2동작 통합",    caps: ["① 목 밑 누르고 고개 뒤로 젖히기", "② 치아 감싸고 함께"],    how: "양손 손끝을 목 밑(쇄골 위)에 대고 아래로 가볍게 누른 채, 고개를 천천히 뒤로 젖혀 턱 밑과 목 앞쪽을 늘였다가 돌아옵니다. 입술로 위아래 치아를 감싸고 가볍게 미소 지은 채 고개를 젖히면 입 주변까지 함께 늘어나요. 목이 아프지 않은 범위에서 반복하세요.",    effect: "평소 앞으로 숙이며 굳는 목 앞쪽과 턱 밑 근육을 늘여 주어 목과 턱선 주변이 개운해지는 데 도움이 됩니다.",    sources: [SRC.yunha, SRC.dc3]  },  {    id: 18, cat: "neck", seconds: 40,    title: "목 밑 누르고 고개 좌우 돌리기·기울이기", merged: "2동작 통합",    caps: ["① 고개 좌우로 돌리기", "② 어깨로 기울이기"],    how: "양손 손끝을 목 밑(쇄골 위)에 대고 누른 채, 고개를 왼쪽으로 천천히 돌렸다가 오른쪽으로 돌리기를 반복합니다. 이어서 고개를 한쪽 어깨 쪽으로 천천히 기울여 늘였다가 반대쪽도 반복하세요.",    effect: "목 옆 근육의 긴장을 풀고 목을 부드럽게 회전·측굴할 수 있도록 도와 뻣뻣함 완화에 도움이 됩니다.",    sources: [SRC.yunha]  },  {    id: 19, cat: "mouth", seconds: 30, rep: "한쪽씩 반복",    title: "입꼬리 옆·아래(지창혈·내림근) 풀기", merged: "2동작 통합",    caps: ["① 입꼬리 아래 원형 풀기", "② 지창혈 꼬집어 풀기"],    how: "입꼬리 바로 아래 약 1cm, 턱으로 향하는 지점(입꼬리내림근)을 검지나 중지 끝으로 찾아 작은 원을 그리며 지그시 눌러 풀어 줍니다. 이어서 입꼬리 양옆 살짝 들어간 지점(지창혈)을 엄지와 검지로 부드럽게 잡고 살살 꼬집어 올렸다 놓기를 반복하세요. 힘들면 한쪽씩 차례로 해도 좋아요. (원본 영상은 15초 안내)",    effect: "입꼬리를 아래로 당기는 입꼬리내림근과 입가 근육의 긴장을 풀어 입가 세로 잔주름과 처진 입꼬리 관리에 도움이 됩니다.",    sources: [SRC.lee, SRC.reset4]  },  {    id: 20, cat: "mouth", seconds: 30, rep: "15초 + 15초",    title: "턱끝근(멘탈리스) 이완 마사지", merged: "2동작 통합",    caps: ["① 턱 아래 받치고 쓸어내리기", "② 턱끝근 끝선 눌러 풀기"],    how: "엄지로 턱 아래를 가볍게 받치고, 양쪽 검지 끝을 긴장된 턱끝에 대고 위에서 아래로 부드럽게 쓸어내립니다. 이어서 입술을 오므려 턱에 힘을 주면 솟는 턱끝근(멘탈리스)의 끝선을 찾아 지그시 누르고 아래로 당겨 15초, 뼈와 맞닿은 조금 아래 부위도 같은 방법으로 15초 풀어 줍니다. (원본 영상은 15초 안내)",    effect: "긴장하면 입 주변 전체를 아래로 끌어당기는 턱끝근을 부드럽게 풀어 주어 입 주변이 한결 편안해집니다.",    sources: [SRC.lee, SRC.prnam]  },  {    id: 21, cat: "mouth", seconds: 30,    title: "입 주변 풀기 '아~' 이완",    caps: ["① '아~' 크게 벌리기", "② 입 주변 이완"],    how: "입을 크게 벌려 '아~' 소리를 내며 입 주변 근육을 먼저 충분히 풀어 줍니다. 턱을 편하게 떨어뜨리고 '아~'를 편안하게 반복하세요. 영상에 정해진 시간이 없어 30초로 잡았어요.",    effect: "굳어 있는 입 주변 근육을 먼저 이완해, 이어지는 입꼬리 운동이 잘 되도록 준비하는 동작입니다.",    sources: [SRC.jtbc]  },  {    id: 22, cat: "mouth", seconds: 60, rep: "15초 유지 × 3~4회",    title: "입꼬리 옆으로 당기기 ('히·음·이-오')", merged: "4동작 통합",    caps: ["① '이~' 입꼬리 옆으로 당기기", "② '오~' 입술 오므리기"],    how: "'아~'로 입 주변을 푼 뒤, 입을 다물고 입꼬리를 양옆으로 최대한 넓게 당겨 '히~', '음~' 하고 15초씩 유지했다가 힘을 뺍니다. 이어서 '이~' 하며 입꼬리를 옆으로 넓게 펴고 뺨을 위로 올린 다음 '오~' 하며 입술을 오므려 코 밑을 쭉 늘리는 동작을 10회 반복하고, '김치·위스키~'처럼 입술을 옆으로 당기는 소리도 섞어 주세요. 치아는 살짝 맞닿게만 하고 꽉 물지 마세요.",    effect: "입꼬리를 옆으로 당기는 소근(리스리우스)과 입꼬리올림근을 함께 단련해 입 주변 근육의 힘 균형과 미소 짓는 표정에 도움이 됩니다.",    sources: [SRC.prnam, SRC.lee, SRC.ulfit, SRC.jtbc]  },  {    id: 23, cat: "mouth", seconds: 65, rep: "15초 × 3세트",    title: "광대근 입꼬리 올리기 (눈가 보호)", merged: "3동작 통합",    caps: ["① 입꼬리 위로 올리기", "② 눈가 받쳐 주기"],    how: "입꼬리를 양옆으로 당긴 상태에서 광대뼈에 입꼬리를 걸어 올리듯 위로 힘껏 끌어올려 15초 유지하고 10초 쉬기를 세 번 반복합니다. 이때 눈은 찡그리지 말고, 두 검지로 눈 바깥쪽·광대 위 피부를 가볍게 받쳐 눈가가 접히지 않게 해 주세요. 검지로 입꼬리를 위로 최대한 올렸다가 떼고 그 모양 그대로 10초 유지하는 방법도 좋습니다.",    effect: "입꼬리를 위로 올리는 큰광대근·작은광대근과 입꼬리올림근을 단련해 처진 입꼬리와 팔자 라인 관리, 볼 볼륨감 있는 표정에 도움이 됩니다.",    sources: [SRC.prnam, SRC.lee, SRC.kwon]  },  {    id: 24, cat: "mouth", seconds: 60, rep: "10~20초 × 3~4회",    title: "Lip Tuck — 입술 말아 입꼬리 올리기", merged: "3동작 통합",    caps: ["① 입술 안으로 말기", "② 입꼬리 올려 유지"],    how: "입술을 안으로 말아 넣고 입꼬리를 위로 올립니다. 이때 입가에 생기는 주름을 검지로 부드럽게 펴 주며 10~20초 유지하고, 힘을 뺐다가 다시 반복합니다. 최대 4회까지 해 보세요. 마무리로 입을 다문 채 가볍게 미소 짓고, 양쪽 검지 끝을 입꼬리 바깥쪽에 가볍게 댄 채 코로 깊게 숨을 들이쉬고 내쉬며 긴장을 풀어 줍니다.",    effect: "입술을 말아 넣은 채 입꼬리를 올려 입 주변 근육을 자극하고 입가 라인을 매끄럽게 보이는 데 도움이 되는 페이스 요가입니다. 깊은 호흡으로 얼굴 주변의 긴장을 풀고 순환을 돕습니다.",    sources: [SRC.dc30, SRC.dc3]  },];
+
+/* 첫 번째(①) 그림 위에 겹쳐 그리는 마사지 부위·경로 화살표 (viewBox 0 0 512 512) */
+const ARROWS = {
+  1: "<svg class=\"arrow-svg\" viewBox=\"0 0 512 512\" aria-hidden=\"true\" focusable=\"false\"><g class=\"ah-hl\"><ellipse cx=\"227\" cy=\"187\" rx=\"25\" ry=\"18\"/><ellipse cx=\"288\" cy=\"187\" rx=\"25\" ry=\"18\"/></g><g class=\"ah-halo\"><path d=\"M 233.2 173.8 A 18.0 14.0 0 1 1 231.7 173.5\"/><path d=\"M 294.2 173.8 A 18.0 14.0 0 1 1 292.7 173.5\"/></g><g class=\"ah-main\"><path d=\"M 233.2 173.8 A 18.0 14.0 0 1 1 231.7 173.5\" marker-end=\"url(#ahm)\"/><path d=\"M 294.2 173.8 A 18.0 14.0 0 1 1 292.7 173.5\" marker-end=\"url(#ahm)\"/></g></svg>",
+  2: "<svg class=\"arrow-svg\" viewBox=\"0 0 512 512\" aria-hidden=\"true\" focusable=\"false\"><g class=\"ah-hl\"><ellipse cx=\"190\" cy=\"198\" rx=\"24\" ry=\"28\"/><ellipse cx=\"322\" cy=\"198\" rx=\"24\" ry=\"28\"/></g><g class=\"ah-halo\"><path d=\"M 201.5 175.5 A 23.0 26.0 0 1 1 199.7 174.4\"/><path d=\"M 333.5 175.5 A 23.0 26.0 0 1 1 331.7 174.4\"/><path d=\"M 190 153 Q 182 130 166 112\"/><path d=\"M 322 153 Q 330 130 346 112\"/></g><g class=\"ah-main\"><path d=\"M 201.5 175.5 A 23.0 26.0 0 1 1 199.7 174.4\" marker-end=\"url(#ahm)\"/><path d=\"M 333.5 175.5 A 23.0 26.0 0 1 1 331.7 174.4\" marker-end=\"url(#ahm)\"/><path d=\"M 190 153 Q 182 130 166 112\" marker-end=\"url(#ahm)\"/><path d=\"M 322 153 Q 330 130 346 112\" marker-end=\"url(#ahm)\"/></g></svg>",
+  3: "<svg class=\"arrow-svg\" viewBox=\"0 0 512 512\" aria-hidden=\"true\" focusable=\"false\"><g class=\"ah-hl\"><ellipse cx=\"256\" cy=\"172\" rx=\"55\" ry=\"22\"/></g><g class=\"ah-halo\"><path d=\"M 242 190 Q 232 168 205 152\"/><path d=\"M 270 190 Q 280 168 307 152\"/><path d=\"M 238 238 Q 222 242 204 228\"/><path d=\"M 274 238 Q 290 242 308 228\"/></g><g class=\"ah-main\"><path d=\"M 242 190 Q 232 168 205 152\" marker-end=\"url(#ahm)\"/><path d=\"M 270 190 Q 280 168 307 152\" marker-end=\"url(#ahm)\"/><path d=\"M 238 238 Q 222 242 204 228\" marker-end=\"url(#ahm)\"/><path d=\"M 274 238 Q 290 242 308 228\" marker-end=\"url(#ahm)\"/></g></svg>",
+  4: "<svg class=\"arrow-svg\" viewBox=\"0 0 512 512\" aria-hidden=\"true\" focusable=\"false\"><g class=\"ah-hl\"><ellipse cx=\"256\" cy=\"262\" rx=\"44\" ry=\"26\"/></g><g class=\"ah-halo\"><path d=\"M 271.6 236.2 A 37.0 23.0 0 1 1 265.6 234.8\"/></g><g class=\"ah-main\"><path d=\"M 271.6 236.2 A 37.0 23.0 0 1 1 265.6 234.8\" marker-end=\"url(#ahm)\"/></g></svg>",
+  5: "<svg class=\"arrow-svg\" viewBox=\"0 0 512 512\" aria-hidden=\"true\" focusable=\"false\"><g class=\"ah-hl\"><ellipse cx=\"256\" cy=\"272\" rx=\"40\" ry=\"24\"/></g><g class=\"ah-halo\"><path d=\"M 272.1 251.2 A 38.0 23.0 0 1 1 265.8 249.8\"/></g><g class=\"ah-main\"><path d=\"M 272.1 251.2 A 38.0 23.0 0 1 1 265.8 249.8\" marker-end=\"url(#ahm)\"/></g></svg>",
+  6: "<svg class=\"arrow-svg\" viewBox=\"0 0 512 512\" aria-hidden=\"true\" focusable=\"false\"><g class=\"ah-hl\"><ellipse cx=\"200\" cy=\"272\" rx=\"22\" ry=\"46\"/><ellipse cx=\"312\" cy=\"272\" rx=\"22\" ry=\"46\"/></g><g class=\"ah-halo\"><path d=\"M 198 228 Q 184 268 202 316\"/><path d=\"M 314 228 Q 328 268 310 316\"/></g><g class=\"ah-main\"><path d=\"M 198 228 Q 184 268 202 316\" marker-end=\"url(#ahm)\" marker-start=\"url(#ahm)\"/><path d=\"M 314 228 Q 328 268 310 316\" marker-end=\"url(#ahm)\" marker-start=\"url(#ahm)\"/></g></svg>",
+  7: "<svg class=\"arrow-svg\" viewBox=\"0 0 512 512\" aria-hidden=\"true\" focusable=\"false\"><g class=\"ah-hl\"><ellipse cx=\"196\" cy=\"300\" rx=\"22\" ry=\"30\"/><ellipse cx=\"316\" cy=\"300\" rx=\"22\" ry=\"30\"/></g><g class=\"ah-halo\"><path d=\"M 244 322 Q 202 314 184 272\"/><path d=\"M 268 322 Q 310 314 328 272\"/></g><g class=\"ah-main\"><path d=\"M 244 322 Q 202 314 184 272\" marker-end=\"url(#ahm)\" marker-start=\"url(#ahm)\"/><path d=\"M 268 322 Q 310 314 328 272\" marker-end=\"url(#ahm)\" marker-start=\"url(#ahm)\"/></g></svg>",
+  8: "<svg class=\"arrow-svg\" viewBox=\"0 0 512 512\" aria-hidden=\"true\" focusable=\"false\"><g class=\"ah-hl\"><ellipse cx=\"204\" cy=\"240\" rx=\"24\" ry=\"44\"/><ellipse cx=\"308\" cy=\"240\" rx=\"24\" ry=\"44\"/></g><g class=\"ah-halo\"><path d=\"M 207 268 Q 180 236 184 198 Q 187 168 204 150\"/><path d=\"M 305 268 Q 332 236 328 198 Q 325 168 308 150\"/></g><g class=\"ah-main\"><path d=\"M 207 268 Q 180 236 184 198 Q 187 168 204 150\" marker-end=\"url(#ahm)\"/><path d=\"M 305 268 Q 332 236 328 198 Q 325 168 308 150\" marker-end=\"url(#ahm)\"/></g></svg>",
+  9: "<svg class=\"arrow-svg\" viewBox=\"0 0 512 512\" aria-hidden=\"true\" focusable=\"false\"><g class=\"ah-hl\"><ellipse cx=\"295\" cy=\"215\" rx=\"30\" ry=\"62\"/></g><g class=\"ah-halo\"><path d=\"M 282 278 Q 306 238 288 196 Q 276 170 262 150\"/></g><g class=\"ah-main\"><path d=\"M 282 278 Q 306 238 288 196 Q 276 170 262 150\" marker-end=\"url(#ahm)\"/></g></svg>",
+  10: "<svg class=\"arrow-svg\" viewBox=\"0 0 512 512\" aria-hidden=\"true\" focusable=\"false\"><g class=\"ah-hl\"><ellipse cx=\"180\" cy=\"197\" rx=\"26\" ry=\"52\"/><ellipse cx=\"332\" cy=\"197\" rx=\"26\" ry=\"52\"/><ellipse cx=\"256\" cy=\"283\" rx=\"24\" ry=\"18\"/></g><g class=\"ah-halo\"><path d=\"M 134 197 L 172 197\"/><path d=\"M 378 197 L 340 197\"/></g><g class=\"ah-main\"><path d=\"M 134 197 L 172 197\" marker-end=\"url(#ahm)\"/><path d=\"M 378 197 L 340 197\" marker-end=\"url(#ahm)\"/></g></svg>",
+  11: "<svg class=\"arrow-svg\" viewBox=\"0 0 512 512\" aria-hidden=\"true\" focusable=\"false\"><g class=\"ah-hl\"><ellipse cx=\"224\" cy=\"276\" rx=\"18\" ry=\"22\"/><ellipse cx=\"288\" cy=\"276\" rx=\"18\" ry=\"22\"/></g><g class=\"ah-halo\"><path d=\"M 238 268 Q 225 258 215 240\"/><path d=\"M 274 268 Q 287 258 297 240\"/></g><g class=\"ah-main\"><path d=\"M 238 268 Q 225 258 215 240\" marker-end=\"url(#ahm)\"/><path d=\"M 274 268 Q 287 258 297 240\" marker-end=\"url(#ahm)\"/></g></svg>",
+  12: "<svg class=\"arrow-svg\" viewBox=\"0 0 512 512\" aria-hidden=\"true\" focusable=\"false\"><g class=\"ah-hl\"><ellipse cx=\"256\" cy=\"280\" rx=\"46\" ry=\"28\"/></g><g class=\"ah-halo\"><path d=\"M 275.4 255.5 A 46.0 27.0 0 1 1 267.9 253.9\"/></g><g class=\"ah-main\"><path d=\"M 275.4 255.5 A 46.0 27.0 0 1 1 267.9 253.9\" marker-end=\"url(#ahm)\"/></g></svg>",
+  13: "<svg class=\"arrow-svg\" viewBox=\"0 0 512 512\" aria-hidden=\"true\" focusable=\"false\"><g class=\"ah-hl\"><ellipse cx=\"256\" cy=\"102\" rx=\"40\" ry=\"28\"/></g><g class=\"ah-halo\"><path d=\"M 272.1 75.6 A 38.0 28.0 0 1 1 265.8 74.0\"/></g><g class=\"ah-main\"><path d=\"M 272.1 75.6 A 38.0 28.0 0 1 1 265.8 74.0\" marker-end=\"url(#ahm)\"/></g></svg>",
+  14: "<svg class=\"arrow-svg\" viewBox=\"0 0 512 512\" aria-hidden=\"true\" focusable=\"false\"><g class=\"ah-hl\"><ellipse cx=\"184\" cy=\"238\" rx=\"20\" ry=\"46\"/><ellipse cx=\"328\" cy=\"238\" rx=\"20\" ry=\"46\"/></g><g class=\"ah-halo\"><path d=\"M 200 206 Q 197 245 202 290\"/><path d=\"M 312 206 Q 315 245 310 290\"/></g><g class=\"ah-main\"><path d=\"M 200 206 Q 197 245 202 290\" marker-end=\"url(#ahm)\"/><path d=\"M 312 206 Q 315 245 310 290\" marker-end=\"url(#ahm)\"/></g></svg>",
+  15: "<svg class=\"arrow-svg\" viewBox=\"0 0 512 512\" aria-hidden=\"true\" focusable=\"false\"><g class=\"ah-hl\"><ellipse cx=\"303\" cy=\"335\" rx=\"20\" ry=\"46\"/></g><g class=\"ah-halo\"><path d=\"M 302 296 Q 304 335 298 374\"/></g><g class=\"ah-main\"><path d=\"M 302 296 Q 304 335 298 374\" marker-end=\"url(#ahm)\"/></g></svg>",
+  16: "<svg class=\"arrow-svg\" viewBox=\"0 0 512 512\" aria-hidden=\"true\" focusable=\"false\"><g class=\"ah-hl\"><ellipse cx=\"320\" cy=\"290\" rx=\"20\" ry=\"80\"/></g><g class=\"ah-halo\"><path d=\"M 282 138 Q 312 152 318 190 Q 326 235 318 300 Q 312 355 296 394\"/></g><g class=\"ah-main\"><path d=\"M 282 138 Q 312 152 318 190 Q 326 235 318 300 Q 312 355 296 394\" marker-end=\"url(#ahm)\"/></g></svg>",
+  17: "<svg class=\"arrow-svg\" viewBox=\"0 0 512 512\" aria-hidden=\"true\" focusable=\"false\"><g class=\"ah-hl\"><ellipse cx=\"318\" cy=\"270\" rx=\"26\" ry=\"48\"/></g><g class=\"ah-halo\"><path d=\"M 298 318 Q 330 278 344 206\"/></g><g class=\"ah-main\"><path d=\"M 298 318 Q 330 278 344 206\" marker-end=\"url(#ahm)\"/></g><g class=\"ah-dot\"><circle cx=\"244\" cy=\"322\" r=\"8\"/><circle cx=\"318\" cy=\"334\" r=\"8\"/></g></svg>",
+  18: "<svg class=\"arrow-svg\" viewBox=\"0 0 512 512\" aria-hidden=\"true\" focusable=\"false\"><g class=\"ah-halo\"><path d=\"M 165 250 Q 300 362 438 244\"/></g><g class=\"ah-main\"><path d=\"M 165 250 Q 300 362 438 244\" marker-end=\"url(#ahm)\" marker-start=\"url(#ahm)\"/></g></svg>",
+  19: "<svg class=\"arrow-svg\" viewBox=\"0 0 512 512\" aria-hidden=\"true\" focusable=\"false\"><g class=\"ah-hl\"><ellipse cx=\"216\" cy=\"296\" rx=\"20\" ry=\"20\"/><ellipse cx=\"296\" cy=\"296\" rx=\"20\" ry=\"20\"/></g><g class=\"ah-halo\"><path d=\"M 225.0 280.4 A 18.0 18.0 0 1 1 222.2 279.1\"/><path d=\"M 287.0 280.4 A 18.0 18.0 0 1 0 309.8 284.4\"/></g><g class=\"ah-main\"><path d=\"M 225.0 280.4 A 18.0 18.0 0 1 1 222.2 279.1\" marker-end=\"url(#ahm)\"/><path d=\"M 287.0 280.4 A 18.0 18.0 0 1 0 309.8 284.4\" marker-end=\"url(#ahm)\"/></g></svg>",
+  20: "<svg class=\"arrow-svg\" viewBox=\"0 0 512 512\" aria-hidden=\"true\" focusable=\"false\"><g class=\"ah-hl\"><ellipse cx=\"256\" cy=\"304\" rx=\"32\" ry=\"24\"/></g><g class=\"ah-halo\"><path d=\"M 240 284 Q 240 305 242 324\"/><path d=\"M 272 284 Q 272 305 270 324\"/></g><g class=\"ah-main\"><path d=\"M 240 284 Q 240 305 242 324\" marker-end=\"url(#ahm)\"/><path d=\"M 272 284 Q 272 305 270 324\" marker-end=\"url(#ahm)\"/></g></svg>",
+  21: "<svg class=\"arrow-svg\" viewBox=\"0 0 512 512\" aria-hidden=\"true\" focusable=\"false\"><g class=\"ah-hl\"><ellipse cx=\"256\" cy=\"240\" rx=\"40\" ry=\"36\"/></g><g class=\"ah-halo\"><path d=\"M 224 250 L 190 280\"/><path d=\"M 288 250 L 322 280\"/></g><g class=\"ah-main\"><path d=\"M 224 250 L 190 280\" marker-end=\"url(#ahm)\"/><path d=\"M 288 250 L 322 280\" marker-end=\"url(#ahm)\"/></g></svg>",
+  22: "<svg class=\"arrow-svg\" viewBox=\"0 0 512 512\" aria-hidden=\"true\" focusable=\"false\"><g class=\"ah-hl\"><ellipse cx=\"220\" cy=\"268\" rx=\"20\" ry=\"20\"/><ellipse cx=\"288\" cy=\"268\" rx=\"20\" ry=\"20\"/></g><g class=\"ah-halo\"><path d=\"M 226 268 Q 204 267 180 262\"/><path d=\"M 282 268 Q 304 267 328 262\"/></g><g class=\"ah-main\"><path d=\"M 226 268 Q 204 267 180 262\" marker-end=\"url(#ahm)\"/><path d=\"M 282 268 Q 304 267 328 262\" marker-end=\"url(#ahm)\"/></g></svg>",
+  23: "<svg class=\"arrow-svg\" viewBox=\"0 0 512 512\" aria-hidden=\"true\" focusable=\"false\"><g class=\"ah-hl\"><ellipse cx=\"198\" cy=\"250\" rx=\"22\" ry=\"34\"/><ellipse cx=\"314\" cy=\"250\" rx=\"22\" ry=\"34\"/></g><g class=\"ah-halo\"><path d=\"M 228 280 Q 204 262 194 228\"/><path d=\"M 284 280 Q 308 262 318 228\"/></g><g class=\"ah-main\"><path d=\"M 228 280 Q 204 262 194 228\" marker-end=\"url(#ahm)\"/><path d=\"M 284 280 Q 308 262 318 228\" marker-end=\"url(#ahm)\"/></g></svg>",
+  24: "<svg class=\"arrow-svg\" viewBox=\"0 0 512 512\" aria-hidden=\"true\" focusable=\"false\"><g class=\"ah-hl\"><ellipse cx=\"256\" cy=\"272\" rx=\"44\" ry=\"24\"/></g><g class=\"ah-halo\"><path d=\"M 232 292 Q 210 274 202 246\"/><path d=\"M 280 292 Q 302 274 310 246\"/></g><g class=\"ah-main\"><path d=\"M 232 292 Q 210 274 202 246\" marker-end=\"url(#ahm)\"/><path d=\"M 280 292 Q 302 274 310 246\" marker-end=\"url(#ahm)\"/></g></svg>",
+};
 
 /* 스프라이트 시트: 512px 정사각 셀을 4열로 붙였다.
-   01~04 = 1~24번(4×3, 6동작씩), 05 = 입꼬리 운동 25~32번(4×4), 06 = 33~40번(4×4),
-   07 = 피부리셋 41~48번(4×4), 08 = 49~50번(4×2) */
+   01 = 1~8번(4×4, 8동작씩), 02 = 9~16번(4×4), 03 = 17~24번(4×4) */
 const SPRITES = {
-  '01': { cols: 4, rows: 3 }, '02': { cols: 4, rows: 3 }, '03': { cols: 4, rows: 3 }, '04': { cols: 4, rows: 3 },
-  '05': { cols: 4, rows: 4 }, '06': { cols: 4, rows: 4 }, '07': { cols: 4, rows: 4 }, '08': { cols: 4, rows: 2 }
+  '01': { cols: 4, rows: 4 }, '02': { cols: 4, rows: 4 }, '03': { cols: 4, rows: 4 }
 };
 EXERCISES.forEach(e => {
-  if (e.id <= 24) { e.sp = '0' + (Math.floor((e.id - 1) / 6) + 1); e.si = ((e.id - 1) % 6) * 2; }
-  else if (e.id <= 32) { e.sp = '05'; e.si = (e.id - 25) * 2; }
-  else if (e.id <= 40) { e.sp = '06'; e.si = (e.id - 33) * 2; }
-  else if (e.id <= 48) { e.sp = '07'; e.si = (e.id - 41) * 2; }
-  else { e.sp = '08'; e.si = (e.id - 49) * 2; }
+  e.sp = '0' + (Math.floor((e.id - 1) / 8) + 1);
+  e.si = ((e.id - 1) % 8) * 2;
 });
 
 let currentCat = 'all';
@@ -1402,10 +1083,16 @@ function render() {
       pic.setAttribute('role', 'img');
       pic.setAttribute('aria-label', e.title + ' 일러스트 (' + cap + ')');
       spriteStyle(pic, e, side);
+      const arrowMarkup = side === 'a' ? (ARROWS[e.id] || '') : '';
+      if (arrowMarkup) {
+        pic.insertAdjacentHTML('beforeend', arrowMarkup);
+        pic.setAttribute('aria-label', e.title + ' 일러스트 (' + cap + ' · 화살표는 마사지 방향)');
+      }
       pic.addEventListener('click', () => {
         const lbImg = document.getElementById('lightboxImg');
         spriteStyle(lbImg, e, side);
-        lbImg.setAttribute('aria-label', e.title + ' 확대 일러스트 (' + cap + ')');
+        lbImg.innerHTML = arrowMarkup;
+        lbImg.setAttribute('aria-label', e.title + ' 확대 일러스트 (' + cap + (arrowMarkup ? ' · 화살표는 마사지 방향' : '') + ')');
         document.getElementById('lightbox').classList.add('show');
       });
       const fc = document.createElement('figcaption');
