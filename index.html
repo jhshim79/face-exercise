@@ -338,36 +338,47 @@
   .item.done .item-title { text-decoration: line-through; }
   .illus-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr;
     gap: 8px;
-    margin: 12px 0 4px;
+    margin: 12px auto 4px;
+    max-width: 420px;
   }
   .illus-grid figure { margin: 0; min-width: 0; }
   .illus-grid .pic {
     width: 100%;
-    aspect-ratio: 1 / 1;
+    aspect-ratio: 3 / 4;
     display: block;
     border-radius: 14px;
     background-color: #F3F4F6;
     background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
     cursor: zoom-in;
     transition: opacity .3s ease, transform .3s ease, box-shadow .3s ease;
   }
   .illus-grid figcaption {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
     text-align: center;
     font-size: 12px;
     font-weight: 600;
     color: var(--quiet);
-    margin-top: 4px;
+    margin-top: 6px;
   }
-  .item.is-active.flash-a figure:first-child .pic,
-  .item.is-active.flash-b figure:last-child .pic {
+  .illus-grid figcaption .step {
+    padding: 1px 9px;
+    border-radius: 999px;
+    transition: background .25s ease, color .25s ease;
+  }
+  .item.is-active .illus-grid .pic {
     box-shadow: 0 0 0 3px var(--key);
-    transform: scale(1.015);
   }
-  .item.is-active.flash-a figure:last-child .pic,
-  .item.is-active.flash-b figure:first-child .pic {
-    opacity: .5;
+  .item.is-active.flash-a .step-a,
+  .item.is-active.flash-b .step-b {
+    background: var(--key);
+    color: var(--on-key);
   }
   .item-how {
     margin: 10px 0 0;
@@ -478,33 +489,21 @@
   }
   .lightbox.show { display: flex; }
   .lightbox .pic {
-    width: min(100%, 82vh);
+    width: min(100%, 64vh, 480px);
     max-width: 100%;
-    aspect-ratio: 1 / 1;
+    aspect-ratio: 3 / 4;
     border-radius: 18px;
     background-color: #F3F4F6;
     background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
   }
   .guide-hint {
     font-size: 11px;
     opacity: .75;
     margin-top: 2px;
   }
-  /* 첫 번째 그림 위 마사지 경로 화살표 (viewBox 0 0 512 512) */
   .pic { position: relative; }
-  .arrow-svg {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    display: block;
-    pointer-events: none;
-  }
-  .arrow-svg path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
-  .ah-hl { fill: #FF7A59; opacity: .22; stroke: none; }
-  .ah-halo path { stroke: #FFFFFF; opacity: .72; stroke-width: 21; }
-  .ah-main path { stroke: #E23A24; stroke-width: 12; }
-  .ah-dot circle { stroke: #E23A24; stroke-width: 8; fill: rgba(255, 255, 255, .55); }
   .arrow-legend {
     display: inline-flex;
     align-items: center;
@@ -512,23 +511,18 @@
     margin-top: 6px;
     font-size: 12px;
     font-weight: 600;
-    color: #C2331F;
+    color: #2F8579;
   }
   .arrow-legend svg { width: 26px; height: 14px; flex: 0 0 auto; }
-  .arrow-legend path { fill: none; stroke: #E23A24; stroke-width: 2.4; stroke-linecap: round; }
+  .arrow-legend path { fill: none; stroke: #3b9e8f; stroke-width: 2.4; stroke-linecap: round; }
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
-  <marker id="ahm" viewBox="0 0 12 12" refX="9.6" refY="6" markerWidth="2.7" markerHeight="2.7" orient="auto-start-reverse" markerUnits="strokeWidth">
-    <path d="M1,1.5 L11,6 L1,10.5 Z" fill="#E23A24" stroke="#FFFFFF" stroke-width="1.2" stroke-linejoin="round"/>
-  </marker>
-</defs></svg>
 <div class="wrap">
   <section class="header-card">
     <h1>얼굴PT</h1>
-    <p class="sub">인스타 릴스·유튜브·쇼츠에서 모은 50가지를 같은 부위·같은 동작끼리 다시 묶어 24가지로 추렸어요. 여기에 유튜브 5편에서 새로 확인한 얼굴·목 동작 5가지를 더해 29가지가 됐어요. 각 동작 첫 번째 그림에 마사지 부위와 방향을 화살표로 표시했으니, 화살표를 따라 천천히 해 보세요.</p>
-    <div class="arrow-legend"><svg viewBox="0 0 26 14" aria-hidden="true"><path d="M2 7 H20 M14 2 L21 7 L14 12"/></svg>첫 번째 그림의 빨간 화살표 = 마사지 부위·방향</div>
+    <p class="sub">인스타 릴스·유튜브·쇼츠에서 모은 50가지를 같은 부위·같은 동작끼리 다시 묶어 24가지로 추렸어요. 여기에 유튜브 5편에서 새로 확인한 얼굴·목 동작 5가지를 더해 29가지가 됐어요. 각 동작 사진에 마사지 부위와 방향을 민트색 화살표로 표시했으니, 화살표를 따라 천천히 해 보세요.</p>
+    <div class="arrow-legend"><svg viewBox="0 0 26 14" aria-hidden="true"><path d="M2 7 H20 M14 2 L21 7 L14 12"/></svg>사진 속 민트색 화살표 = 마사지 부위·방향</div>
     <div class="progress-row">
       <div><span class="big-num" id="doneCount">0</span><span class="big-unit" id="totalUnit">/ 29 완료</span></div>
       <button type="button" class="reset-btn" id="resetBtn">체크 초기화</button>
@@ -554,7 +548,7 @@
   <div class="timer-bar" id="timerBar" aria-live="polite">
     <div style="min-width:0">
       <div class="timer-title" id="timerTitle">타이머</div>
-      <div class="guide-hint">①→② 그림이 1.5초마다 번갈아 강조돼요 · ①번 화살표를 따라 하세요</div>
+      <div class="guide-hint">①→② 단계가 1.5초마다 번갈아 강조돼요 · 사진 속 화살표를 따라 하세요</div>
       <div class="timer-sec" id="timerSec">00:40</div>
     </div>
     <div class="timer-actions">
@@ -698,48 +692,7 @@ const EXERCISES = [  {    id: 1, cat: "eye", seconds: 40,    title: "미간·눈
     sources: [SRC.lee_v4]  },
 ];
 
-/* 첫 번째(①) 그림 위에 겹쳐 그리는 마사지 부위·경로 화살표 (viewBox 0 0 512 512) */
-const ARROWS = {
-  1: "<svg class=\"arrow-svg\" viewBox=\"0 0 512 512\" aria-hidden=\"true\" focusable=\"false\"><g class=\"ah-hl\"><ellipse cx=\"227\" cy=\"187\" rx=\"25\" ry=\"18\"/><ellipse cx=\"288\" cy=\"187\" rx=\"25\" ry=\"18\"/></g><g class=\"ah-halo\"><path d=\"M 233.2 173.8 A 18.0 14.0 0 1 1 231.7 173.5\"/><path d=\"M 294.2 173.8 A 18.0 14.0 0 1 1 292.7 173.5\"/></g><g class=\"ah-main\"><path d=\"M 233.2 173.8 A 18.0 14.0 0 1 1 231.7 173.5\" marker-end=\"url(#ahm)\"/><path d=\"M 294.2 173.8 A 18.0 14.0 0 1 1 292.7 173.5\" marker-end=\"url(#ahm)\"/></g></svg>",
-  2: "<svg class=\"arrow-svg\" viewBox=\"0 0 512 512\" aria-hidden=\"true\" focusable=\"false\"><g class=\"ah-hl\"><ellipse cx=\"190\" cy=\"198\" rx=\"24\" ry=\"28\"/><ellipse cx=\"322\" cy=\"198\" rx=\"24\" ry=\"28\"/></g><g class=\"ah-halo\"><path d=\"M 201.5 175.5 A 23.0 26.0 0 1 1 199.7 174.4\"/><path d=\"M 333.5 175.5 A 23.0 26.0 0 1 1 331.7 174.4\"/><path d=\"M 190 153 Q 182 130 166 112\"/><path d=\"M 322 153 Q 330 130 346 112\"/></g><g class=\"ah-main\"><path d=\"M 201.5 175.5 A 23.0 26.0 0 1 1 199.7 174.4\" marker-end=\"url(#ahm)\"/><path d=\"M 333.5 175.5 A 23.0 26.0 0 1 1 331.7 174.4\" marker-end=\"url(#ahm)\"/><path d=\"M 190 153 Q 182 130 166 112\" marker-end=\"url(#ahm)\"/><path d=\"M 322 153 Q 330 130 346 112\" marker-end=\"url(#ahm)\"/></g></svg>",
-  3: "<svg class=\"arrow-svg\" viewBox=\"0 0 512 512\" aria-hidden=\"true\" focusable=\"false\"><g class=\"ah-hl\"><ellipse cx=\"256\" cy=\"172\" rx=\"55\" ry=\"22\"/></g><g class=\"ah-halo\"><path d=\"M 242 190 Q 232 168 205 152\"/><path d=\"M 270 190 Q 280 168 307 152\"/><path d=\"M 238 238 Q 222 242 204 228\"/><path d=\"M 274 238 Q 290 242 308 228\"/></g><g class=\"ah-main\"><path d=\"M 242 190 Q 232 168 205 152\" marker-end=\"url(#ahm)\"/><path d=\"M 270 190 Q 280 168 307 152\" marker-end=\"url(#ahm)\"/><path d=\"M 238 238 Q 222 242 204 228\" marker-end=\"url(#ahm)\"/><path d=\"M 274 238 Q 290 242 308 228\" marker-end=\"url(#ahm)\"/></g></svg>",
-  4: "<svg class=\"arrow-svg\" viewBox=\"0 0 512 512\" aria-hidden=\"true\" focusable=\"false\"><g class=\"ah-hl\"><ellipse cx=\"256\" cy=\"262\" rx=\"44\" ry=\"26\"/></g><g class=\"ah-halo\"><path d=\"M 271.6 236.2 A 37.0 23.0 0 1 1 265.6 234.8\"/></g><g class=\"ah-main\"><path d=\"M 271.6 236.2 A 37.0 23.0 0 1 1 265.6 234.8\" marker-end=\"url(#ahm)\"/></g></svg>",
-  5: "<svg class=\"arrow-svg\" viewBox=\"0 0 512 512\" aria-hidden=\"true\" focusable=\"false\"><g class=\"ah-hl\"><ellipse cx=\"256\" cy=\"272\" rx=\"40\" ry=\"24\"/></g><g class=\"ah-halo\"><path d=\"M 272.1 251.2 A 38.0 23.0 0 1 1 265.8 249.8\"/></g><g class=\"ah-main\"><path d=\"M 272.1 251.2 A 38.0 23.0 0 1 1 265.8 249.8\" marker-end=\"url(#ahm)\"/></g></svg>",
-  6: "<svg class=\"arrow-svg\" viewBox=\"0 0 512 512\" aria-hidden=\"true\" focusable=\"false\"><g class=\"ah-hl\"><ellipse cx=\"200\" cy=\"272\" rx=\"22\" ry=\"46\"/><ellipse cx=\"312\" cy=\"272\" rx=\"22\" ry=\"46\"/></g><g class=\"ah-halo\"><path d=\"M 198 228 Q 184 268 202 316\"/><path d=\"M 314 228 Q 328 268 310 316\"/></g><g class=\"ah-main\"><path d=\"M 198 228 Q 184 268 202 316\" marker-end=\"url(#ahm)\" marker-start=\"url(#ahm)\"/><path d=\"M 314 228 Q 328 268 310 316\" marker-end=\"url(#ahm)\" marker-start=\"url(#ahm)\"/></g></svg>",
-  7: "<svg class=\"arrow-svg\" viewBox=\"0 0 512 512\" aria-hidden=\"true\" focusable=\"false\"><g class=\"ah-hl\"><ellipse cx=\"196\" cy=\"300\" rx=\"22\" ry=\"30\"/><ellipse cx=\"316\" cy=\"300\" rx=\"22\" ry=\"30\"/></g><g class=\"ah-halo\"><path d=\"M 244 322 Q 202 314 184 272\"/><path d=\"M 268 322 Q 310 314 328 272\"/></g><g class=\"ah-main\"><path d=\"M 244 322 Q 202 314 184 272\" marker-end=\"url(#ahm)\" marker-start=\"url(#ahm)\"/><path d=\"M 268 322 Q 310 314 328 272\" marker-end=\"url(#ahm)\" marker-start=\"url(#ahm)\"/></g></svg>",
-  8: "<svg class=\"arrow-svg\" viewBox=\"0 0 512 512\" aria-hidden=\"true\" focusable=\"false\"><g class=\"ah-hl\"><ellipse cx=\"204\" cy=\"240\" rx=\"24\" ry=\"44\"/><ellipse cx=\"308\" cy=\"240\" rx=\"24\" ry=\"44\"/></g><g class=\"ah-halo\"><path d=\"M 207 268 Q 180 236 184 198 Q 187 168 204 150\"/><path d=\"M 305 268 Q 332 236 328 198 Q 325 168 308 150\"/></g><g class=\"ah-main\"><path d=\"M 207 268 Q 180 236 184 198 Q 187 168 204 150\" marker-end=\"url(#ahm)\"/><path d=\"M 305 268 Q 332 236 328 198 Q 325 168 308 150\" marker-end=\"url(#ahm)\"/></g></svg>",
-  9: "<svg class=\"arrow-svg\" viewBox=\"0 0 512 512\" aria-hidden=\"true\" focusable=\"false\"><g class=\"ah-hl\"><ellipse cx=\"295\" cy=\"215\" rx=\"30\" ry=\"62\"/></g><g class=\"ah-halo\"><path d=\"M 282 278 Q 306 238 288 196 Q 276 170 262 150\"/></g><g class=\"ah-main\"><path d=\"M 282 278 Q 306 238 288 196 Q 276 170 262 150\" marker-end=\"url(#ahm)\"/></g></svg>",
-  10: "<svg class=\"arrow-svg\" viewBox=\"0 0 512 512\" aria-hidden=\"true\" focusable=\"false\"><g class=\"ah-hl\"><ellipse cx=\"180\" cy=\"197\" rx=\"26\" ry=\"52\"/><ellipse cx=\"332\" cy=\"197\" rx=\"26\" ry=\"52\"/><ellipse cx=\"256\" cy=\"283\" rx=\"24\" ry=\"18\"/></g><g class=\"ah-halo\"><path d=\"M 134 197 L 172 197\"/><path d=\"M 378 197 L 340 197\"/></g><g class=\"ah-main\"><path d=\"M 134 197 L 172 197\" marker-end=\"url(#ahm)\"/><path d=\"M 378 197 L 340 197\" marker-end=\"url(#ahm)\"/></g></svg>",
-  11: "<svg class=\"arrow-svg\" viewBox=\"0 0 512 512\" aria-hidden=\"true\" focusable=\"false\"><g class=\"ah-hl\"><ellipse cx=\"224\" cy=\"276\" rx=\"18\" ry=\"22\"/><ellipse cx=\"288\" cy=\"276\" rx=\"18\" ry=\"22\"/></g><g class=\"ah-halo\"><path d=\"M 238 268 Q 225 258 215 240\"/><path d=\"M 274 268 Q 287 258 297 240\"/></g><g class=\"ah-main\"><path d=\"M 238 268 Q 225 258 215 240\" marker-end=\"url(#ahm)\"/><path d=\"M 274 268 Q 287 258 297 240\" marker-end=\"url(#ahm)\"/></g></svg>",
-  12: "<svg class=\"arrow-svg\" viewBox=\"0 0 512 512\" aria-hidden=\"true\" focusable=\"false\"><g class=\"ah-hl\"><ellipse cx=\"256\" cy=\"280\" rx=\"46\" ry=\"28\"/></g><g class=\"ah-halo\"><path d=\"M 275.4 255.5 A 46.0 27.0 0 1 1 267.9 253.9\"/></g><g class=\"ah-main\"><path d=\"M 275.4 255.5 A 46.0 27.0 0 1 1 267.9 253.9\" marker-end=\"url(#ahm)\"/></g></svg>",
-  13: "<svg class=\"arrow-svg\" viewBox=\"0 0 512 512\" aria-hidden=\"true\" focusable=\"false\"><g class=\"ah-hl\"><ellipse cx=\"256\" cy=\"102\" rx=\"40\" ry=\"28\"/></g><g class=\"ah-halo\"><path d=\"M 272.1 75.6 A 38.0 28.0 0 1 1 265.8 74.0\"/></g><g class=\"ah-main\"><path d=\"M 272.1 75.6 A 38.0 28.0 0 1 1 265.8 74.0\" marker-end=\"url(#ahm)\"/></g></svg>",
-  14: "<svg class=\"arrow-svg\" viewBox=\"0 0 512 512\" aria-hidden=\"true\" focusable=\"false\"><g class=\"ah-hl\"><ellipse cx=\"184\" cy=\"238\" rx=\"20\" ry=\"46\"/><ellipse cx=\"328\" cy=\"238\" rx=\"20\" ry=\"46\"/></g><g class=\"ah-halo\"><path d=\"M 200 206 Q 197 245 202 290\"/><path d=\"M 312 206 Q 315 245 310 290\"/></g><g class=\"ah-main\"><path d=\"M 200 206 Q 197 245 202 290\" marker-end=\"url(#ahm)\"/><path d=\"M 312 206 Q 315 245 310 290\" marker-end=\"url(#ahm)\"/></g></svg>",
-  15: "<svg class=\"arrow-svg\" viewBox=\"0 0 512 512\" aria-hidden=\"true\" focusable=\"false\"><g class=\"ah-hl\"><ellipse cx=\"303\" cy=\"335\" rx=\"20\" ry=\"46\"/></g><g class=\"ah-halo\"><path d=\"M 302 296 Q 304 335 298 374\"/></g><g class=\"ah-main\"><path d=\"M 302 296 Q 304 335 298 374\" marker-end=\"url(#ahm)\"/></g></svg>",
-  16: "<svg class=\"arrow-svg\" viewBox=\"0 0 512 512\" aria-hidden=\"true\" focusable=\"false\"><g class=\"ah-hl\"><ellipse cx=\"320\" cy=\"290\" rx=\"20\" ry=\"80\"/></g><g class=\"ah-halo\"><path d=\"M 282 138 Q 312 152 318 190 Q 326 235 318 300 Q 312 355 296 394\"/></g><g class=\"ah-main\"><path d=\"M 282 138 Q 312 152 318 190 Q 326 235 318 300 Q 312 355 296 394\" marker-end=\"url(#ahm)\"/></g></svg>",
-  17: "<svg class=\"arrow-svg\" viewBox=\"0 0 512 512\" aria-hidden=\"true\" focusable=\"false\"><g class=\"ah-hl\"><ellipse cx=\"318\" cy=\"270\" rx=\"26\" ry=\"48\"/></g><g class=\"ah-halo\"><path d=\"M 298 318 Q 330 278 344 206\"/></g><g class=\"ah-main\"><path d=\"M 298 318 Q 330 278 344 206\" marker-end=\"url(#ahm)\"/></g><g class=\"ah-dot\"><circle cx=\"244\" cy=\"322\" r=\"8\"/><circle cx=\"318\" cy=\"334\" r=\"8\"/></g></svg>",
-  18: "<svg class=\"arrow-svg\" viewBox=\"0 0 512 512\" aria-hidden=\"true\" focusable=\"false\"><g class=\"ah-halo\"><path d=\"M 165 250 Q 300 362 438 244\"/></g><g class=\"ah-main\"><path d=\"M 165 250 Q 300 362 438 244\" marker-end=\"url(#ahm)\" marker-start=\"url(#ahm)\"/></g></svg>",
-  19: "<svg class=\"arrow-svg\" viewBox=\"0 0 512 512\" aria-hidden=\"true\" focusable=\"false\"><g class=\"ah-hl\"><ellipse cx=\"216\" cy=\"296\" rx=\"20\" ry=\"20\"/><ellipse cx=\"296\" cy=\"296\" rx=\"20\" ry=\"20\"/></g><g class=\"ah-halo\"><path d=\"M 225.0 280.4 A 18.0 18.0 0 1 1 222.2 279.1\"/><path d=\"M 287.0 280.4 A 18.0 18.0 0 1 0 309.8 284.4\"/></g><g class=\"ah-main\"><path d=\"M 225.0 280.4 A 18.0 18.0 0 1 1 222.2 279.1\" marker-end=\"url(#ahm)\"/><path d=\"M 287.0 280.4 A 18.0 18.0 0 1 0 309.8 284.4\" marker-end=\"url(#ahm)\"/></g></svg>",
-  20: "<svg class=\"arrow-svg\" viewBox=\"0 0 512 512\" aria-hidden=\"true\" focusable=\"false\"><g class=\"ah-hl\"><ellipse cx=\"256\" cy=\"304\" rx=\"32\" ry=\"24\"/></g><g class=\"ah-halo\"><path d=\"M 240 284 Q 240 305 242 324\"/><path d=\"M 272 284 Q 272 305 270 324\"/></g><g class=\"ah-main\"><path d=\"M 240 284 Q 240 305 242 324\" marker-end=\"url(#ahm)\"/><path d=\"M 272 284 Q 272 305 270 324\" marker-end=\"url(#ahm)\"/></g></svg>",
-  21: "<svg class=\"arrow-svg\" viewBox=\"0 0 512 512\" aria-hidden=\"true\" focusable=\"false\"><g class=\"ah-hl\"><ellipse cx=\"256\" cy=\"240\" rx=\"40\" ry=\"36\"/></g><g class=\"ah-halo\"><path d=\"M 224 250 L 190 280\"/><path d=\"M 288 250 L 322 280\"/></g><g class=\"ah-main\"><path d=\"M 224 250 L 190 280\" marker-end=\"url(#ahm)\"/><path d=\"M 288 250 L 322 280\" marker-end=\"url(#ahm)\"/></g></svg>",
-  22: "<svg class=\"arrow-svg\" viewBox=\"0 0 512 512\" aria-hidden=\"true\" focusable=\"false\"><g class=\"ah-hl\"><ellipse cx=\"220\" cy=\"268\" rx=\"20\" ry=\"20\"/><ellipse cx=\"288\" cy=\"268\" rx=\"20\" ry=\"20\"/></g><g class=\"ah-halo\"><path d=\"M 226 268 Q 204 267 180 262\"/><path d=\"M 282 268 Q 304 267 328 262\"/></g><g class=\"ah-main\"><path d=\"M 226 268 Q 204 267 180 262\" marker-end=\"url(#ahm)\"/><path d=\"M 282 268 Q 304 267 328 262\" marker-end=\"url(#ahm)\"/></g></svg>",
-  23: "<svg class=\"arrow-svg\" viewBox=\"0 0 512 512\" aria-hidden=\"true\" focusable=\"false\"><g class=\"ah-hl\"><ellipse cx=\"198\" cy=\"250\" rx=\"22\" ry=\"34\"/><ellipse cx=\"314\" cy=\"250\" rx=\"22\" ry=\"34\"/></g><g class=\"ah-halo\"><path d=\"M 228 280 Q 204 262 194 228\"/><path d=\"M 284 280 Q 308 262 318 228\"/></g><g class=\"ah-main\"><path d=\"M 228 280 Q 204 262 194 228\" marker-end=\"url(#ahm)\"/><path d=\"M 284 280 Q 308 262 318 228\" marker-end=\"url(#ahm)\"/></g></svg>",
-  24: "<svg class=\"arrow-svg\" viewBox=\"0 0 512 512\" aria-hidden=\"true\" focusable=\"false\"><g class=\"ah-hl\"><ellipse cx=\"256\" cy=\"272\" rx=\"44\" ry=\"24\"/></g><g class=\"ah-halo\"><path d=\"M 232 292 Q 210 274 202 246\"/><path d=\"M 280 292 Q 302 274 310 246\"/></g><g class=\"ah-main\"><path d=\"M 232 292 Q 210 274 202 246\" marker-end=\"url(#ahm)\"/><path d=\"M 280 292 Q 302 274 310 246\" marker-end=\"url(#ahm)\"/></g></svg>",
-  25: "<svg class=\"arrow-svg\" viewBox=\"0 0 512 512\" aria-hidden=\"true\" focusable=\"false\"><g class=\"ah-hl\"><ellipse cx=\"218\" cy=\"240\" rx=\"26\" ry=\"22\"/><ellipse cx=\"300\" cy=\"240\" rx=\"26\" ry=\"22\"/></g><g class=\"ah-halo\"><path d=\"M 223.8 225.0 A 17.0 16.0 0 1 1 222.4 224.5\"/><path d=\"M 305.8 225.0 A 17.0 16.0 0 1 1 304.4 224.5\"/></g><g class=\"ah-main\"><path d=\"M 223.8 225.0 A 17.0 16.0 0 1 1 222.4 224.5\" marker-end=\"url(#ahm)\"/><path d=\"M 305.8 225.0 A 17.0 16.0 0 1 1 304.4 224.5\" marker-end=\"url(#ahm)\"/></g></svg>",
-  26: "<svg class=\"arrow-svg\" viewBox=\"0 0 512 512\" aria-hidden=\"true\" focusable=\"false\"><g class=\"ah-hl\"><ellipse cx=\"293\" cy=\"268\" rx=\"18\" ry=\"34\"/></g><g class=\"ah-halo\"><path d=\"M 304 238 Q 302 268 274 296\"/></g><g class=\"ah-main\"><path d=\"M 304 238 Q 302 268 274 296\" marker-end=\"url(#ahm)\"/></g></svg>",
-  27: "<svg class=\"arrow-svg\" viewBox=\"0 0 512 512\" aria-hidden=\"true\" focusable=\"false\"><g class=\"ah-hl\"><ellipse cx=\"196\" cy=\"360\" rx=\"34\" ry=\"30\"/><ellipse cx=\"288\" cy=\"360\" rx=\"34\" ry=\"30\"/></g><g class=\"ah-halo\"><path d=\"M 204.9 335.6 A 26.0 26.0 0 1 1 202.7 334.9\"/><path d=\"M 296.9 335.6 A 26.0 26.0 0 1 1 294.7 334.9\"/></g><g class=\"ah-main\"><path d=\"M 204.9 335.6 A 26.0 26.0 0 1 1 202.7 334.9\" marker-end=\"url(#ahm)\"/><path d=\"M 296.9 335.6 A 26.0 26.0 0 1 1 294.7 334.9\" marker-end=\"url(#ahm)\"/></g></svg>",
-  28: "<svg class=\"arrow-svg\" viewBox=\"0 0 512 512\" aria-hidden=\"true\" focusable=\"false\"><g class=\"ah-hl\"><ellipse cx=\"256\" cy=\"263\" rx=\"30\" ry=\"12\"/></g><g class=\"ah-halo\"><path d=\"M 221 274 Q 223 258 232 240\"/><path d=\"M 291 274 Q 289 258 280 240\"/></g><g class=\"ah-main\"><path d=\"M 221 274 Q 223 258 232 240\" marker-end=\"url(#ahm)\"/><path d=\"M 291 274 Q 289 258 280 240\" marker-end=\"url(#ahm)\"/></g></svg>",
-  29: "<svg class=\"arrow-svg\" viewBox=\"0 0 512 512\" aria-hidden=\"true\" focusable=\"false\"><g class=\"ah-halo\"><path d=\"M 240 260 Q 212 254 184 234\"/><path d=\"M 272 260 Q 300 254 328 234\"/></g><g class=\"ah-main\"><path d=\"M 240 260 Q 212 254 184 234\" marker-end=\"url(#ahm)\"/><path d=\"M 272 260 Q 300 254 328 234\" marker-end=\"url(#ahm)\"/></g></svg>",
-};
-
-/* 스프라이트 시트: 512px 정사각 셀을 4열로 붙였다.
-   01 = 1~8번(4×4, 8동작씩), 02 = 9~16번(4×4), 03 = 17~24번(4×4), 04 = 25~29번(4×3, 10칸 사용) */
-const SPRITES = {
-  '01': { cols: 4, rows: 4 }, '02': { cols: 4, rows: 4 }, '03': { cols: 4, rows: 4 }, '04': { cols: 4, rows: 3 }
-};
-EXERCISES.forEach(e => {
-  e.sp = '0' + (Math.floor((e.id - 1) / 8) + 1);
-  e.si = ((e.id - 1) % 8) * 2;
-});
+/* 동작별 실물 사진: img/ex-01.jpg ~ ex-29.jpg (720×960, 3:4). 마사지 방향 화살표는 사진 안에 포함. */
 
 let currentCat = 'all';
 let timerId = null;
@@ -771,14 +724,10 @@ const pad2 = n => String(n).padStart(2, '0');
 const keyFor = id => 'fx_done_' + id;
 const isDone = id => localStorage.getItem(keyFor(id)) === '1';
 
-function spriteStyle(el, ex, side) {
-  const G = SPRITES[ex.sp];
-  const idx = ex.si + (side === 'b' ? 1 : 0);
-  const col = idx % G.cols;
-  const row = Math.floor(idx / G.cols);
-  el.style.backgroundImage = "url('img/sprite-" + ex.sp + ".jpg')";
-  el.style.backgroundSize = (G.cols * 100) + '% ' + (G.rows * 100) + '%';
-  el.style.backgroundPosition = (col / (G.cols - 1) * 100) + '% ' + (row / (G.rows - 1) * 100) + '%';
+function picStyle(el, ex) {
+  el.style.backgroundImage = "url('img/ex-" + pad2(ex.id) + ".jpg')";
+  el.style.backgroundSize = 'cover';
+  el.style.backgroundPosition = 'center';
 }
 
 function getVisibleList() {
@@ -1128,31 +1077,28 @@ function render() {
     const grid = document.createElement('div');
     grid.className = 'illus-grid';
     const caps = e.caps || ['① 시작 자세', '② 동작'];
-    [['a', caps[0]], ['b', caps[1]]].forEach(([side, cap]) => {
-      const fig = document.createElement('figure');
-      const pic = document.createElement('div');
-      pic.className = 'pic';
-      pic.setAttribute('role', 'img');
-      pic.setAttribute('aria-label', e.title + ' 일러스트 (' + cap + ')');
-      spriteStyle(pic, e, side);
-      const arrowMarkup = side === 'a' ? (ARROWS[e.id] || '') : '';
-      if (arrowMarkup) {
-        pic.insertAdjacentHTML('beforeend', arrowMarkup);
-        pic.setAttribute('aria-label', e.title + ' 일러스트 (' + cap + ' · 화살표는 마사지 방향)');
-      }
-      pic.addEventListener('click', () => {
-        const lbImg = document.getElementById('lightboxImg');
-        spriteStyle(lbImg, e, side);
-        lbImg.innerHTML = arrowMarkup;
-        lbImg.setAttribute('aria-label', e.title + ' 확대 일러스트 (' + cap + (arrowMarkup ? ' · 화살표는 마사지 방향' : '') + ')');
-        document.getElementById('lightbox').classList.add('show');
-      });
-      const fc = document.createElement('figcaption');
-      fc.textContent = cap;
-      fig.appendChild(pic);
-      fig.appendChild(fc);
-      grid.appendChild(fig);
+    const fig = document.createElement('figure');
+    const pic = document.createElement('div');
+    pic.className = 'pic';
+    pic.setAttribute('role', 'img');
+    pic.setAttribute('aria-label', e.title + ' 동작 사진 (' + caps[0] + ' · 화살표는 마사지 방향)');
+    picStyle(pic, e);
+    pic.addEventListener('click', () => {
+      const lbImg = document.getElementById('lightboxImg');
+      picStyle(lbImg, e);
+      lbImg.setAttribute('aria-label', e.title + ' 확대 사진 (' + caps[0] + ' · 화살표는 마사지 방향)');
+      document.getElementById('lightbox').classList.add('show');
     });
+    const fc = document.createElement('figcaption');
+    caps.forEach((cap, i) => {
+      const sp = document.createElement('span');
+      sp.className = 'step step-' + (i === 0 ? 'a' : 'b');
+      sp.textContent = cap;
+      fc.appendChild(sp);
+    });
+    fig.appendChild(pic);
+    fig.appendChild(fc);
+    grid.appendChild(fig);
 
     const how = document.createElement('p');
     how.className = 'item-how';
